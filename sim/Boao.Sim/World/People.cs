@@ -13,7 +13,7 @@ public enum PersonStatus
     Faded,
 }
 
-public enum DeathCause { Natural, Infancy, Childbirth, Famine }
+public enum DeathCause { Natural, Infancy, Childbirth, Famine, Executed }
 
 public enum Trait { Piety, Ambition, Charisma, Scepticism, Mysticism, Zeal, Compassion, Cunning, Courage, Literacy }
 
@@ -43,6 +43,20 @@ public sealed class Person
 
     /// <summary>Settlement this person lives in.</summary>
     public int Settlement { get; internal set; }
+
+    /// <summary>Prophet record if this person claims revelation, else -1.</summary>
+    public int Prophet { get; internal set; } = -1;
+
+    /// <summary>Movement this person follows as a disciple, else -1.</summary>
+    public int Follows { get; internal set; } = -1;
+
+    /// <summary>Dreams the player has sent this person: count and the last theme.</summary>
+    public int Dreams { get; internal set; }
+    public long LastDreamTick { get; internal set; } = long.MinValue / 2;
+    public Theme? DreamTheme { get; internal set; }
+
+    /// <summary>Times this person has fled from a calling.</summary>
+    public int CallingsRefused { get; internal set; }
 
     public float[] Traits { get; init; } = new float[TraitCount];
 

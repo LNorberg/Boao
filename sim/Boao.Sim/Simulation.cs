@@ -48,6 +48,11 @@ public sealed class Simulation
         new ClimateSystem(),
         new EconomySystem(),
         new PeopleSystem(),
+        new InterpretationSystem(),
+        new ProphetSystem(),
+        new BeliefSystem(),
+        new ChronicleSystem(),
+        new ArchetypeSystem(),
     };
 
     public ulong Seed { get; }

@@ -1,0 +1,66 @@
+{
+  "notes": [
+    "The gods of the starting world. All names are invented; none is a historical deity.",
+    "domains: what a god is believed to govern, used to decide which god an event is credited to.",
+    "worship: culture id -> share of devotion in that culture's settlements at the start.",
+    "transcendence (in nature .. beyond it), personal (speaks to individuals?), morality (cares about conduct?): 0..1.",
+    "lawForms: the concrete shape a revealed Law takes in each culture."
+  ],
+  "deities": [
+    { "id": "hapuret", "name": "Hapuret", "epithet": "who fills the river", "domains": ["river", "fertility"],
+      "worship": { "river": 0.45, "nubian": 0.15 }, "transcendence": 0.2, "personal": 0.2, "morality": 0.3 },
+    { "id": "iteneb", "name": "Iteneb", "epithet": "the eye of the day", "domains": ["sun", "justice"],
+      "worship": { "river": 0.4 }, "transcendence": 0.5, "personal": 0.2, "morality": 0.6 },
+    { "id": "sokhar", "name": "Sokhar", "epithet": "lord of the western sands", "domains": ["death"],
+      "worship": { "river": 0.15 }, "transcendence": 0.4, "personal": 0.1, "morality": 0.4 },
+
+    { "id": "kerewa", "name": "Kerewa", "epithet": "the bowman", "domains": ["war", "herds"],
+      "worship": { "nubian": 0.5 }, "transcendence": 0.2, "personal": 0.3, "morality": 0.3 },
+    { "id": "amaset", "name": "Amaset", "epithet": "mother of the cattle", "domains": ["fertility", "home"],
+      "worship": { "nubian": 0.35 }, "transcendence": 0.1, "personal": 0.4, "morality": 0.4 },
+
+    { "id": "qatab", "name": "Qatab", "epithet": "rider of the clouds", "domains": ["storm", "sky", "war"],
+      "worship": { "coast": 0.4, "tent": 0.25, "highland": 0.05 }, "transcendence": 0.4, "personal": 0.3, "morality": 0.3 },
+    { "id": "tarsel", "name": "Tarsel", "epithet": "the deep", "domains": ["sea", "death"],
+      "worship": { "coast": 0.25 }, "transcendence": 0.3, "personal": 0.1, "morality": 0.2 },
+    { "id": "qadira", "name": "Qadira", "epithet": "lady of the threshing floor", "domains": ["fertility", "home"],
+      "worship": { "coast": 0.35, "tent": 0.15 }, "transcendence": 0.1, "personal": 0.4, "morality": 0.3 },
+
+    { "id": "warah", "name": "Warah", "epithet": "the shepherd moon", "domains": ["moon", "herds"],
+      "worship": { "tent": 0.45, "sand": 0.25 }, "transcendence": 0.4, "personal": 0.5, "morality": 0.5 },
+    { "id": "abikel", "name": "Abikel", "epithet": "the god of the fathers", "domains": ["home", "justice"],
+      "worship": { "tent": 0.15 }, "transcendence": 0.6, "personal": 0.7, "morality": 0.6 },
+
+    { "id": "kuzhar", "name": "Kuzhar", "epithet": "who thunders on the peaks", "domains": ["storm", "war"],
+      "worship": { "mountain": 0.55 }, "transcendence": 0.4, "personal": 0.2, "morality": 0.3 },
+    { "id": "telwa", "name": "Telwa", "epithet": "queen of the sun", "domains": ["sun", "justice"],
+      "worship": { "mountain": 0.45 }, "transcendence": 0.5, "personal": 0.2, "morality": 0.5 },
+
+    { "id": "anzur", "name": "Anzur", "epithet": "father of heaven", "domains": ["sky", "justice"],
+      "worship": { "rivers": 0.35 }, "transcendence": 0.6, "personal": 0.1, "morality": 0.5 },
+    { "id": "zurana", "name": "Zurana", "epithet": "lady of the evening star", "domains": ["fertility", "war"],
+      "worship": { "rivers": 0.35, "highland": 0.15 }, "transcendence": 0.3, "personal": 0.4, "morality": 0.2 },
+    { "id": "shennu", "name": "Shennu", "epithet": "the measurer of months", "domains": ["moon", "wisdom"],
+      "worship": { "rivers": 0.3 }, "transcendence": 0.5, "personal": 0.2, "morality": 0.4 },
+
+    { "id": "varuth", "name": "Varuth", "epithet": "keeper of oaths", "domains": ["sky", "justice"],
+      "worship": { "highland": 0.5 }, "transcendence": 0.7, "personal": 0.3, "morality": 0.8 },
+    { "id": "atarin", "name": "Atarin", "epithet": "the hearth-fire", "domains": ["home", "wisdom"],
+      "worship": { "highland": 0.3 }, "transcendence": 0.3, "personal": 0.4, "morality": 0.5 },
+
+    { "id": "sharqa", "name": "Sharqa", "epithet": "the burning one", "domains": ["sun", "war"],
+      "worship": { "sand": 0.4 }, "transcendence": 0.3, "personal": 0.2, "morality": 0.2 },
+    { "id": "nuqam", "name": "Nuqam", "epithet": "who guards the wells", "domains": ["fertility", "home"],
+      "worship": { "sand": 0.35 }, "transcendence": 0.2, "personal": 0.4, "morality": 0.4 }
+  ],
+  "lawForms": {
+    "river": ["a calendar of feasts and fasts", "laws of the clean and the unclean", "a code of truthful weights"],
+    "nubian": ["laws of the herd and its blood", "a code of hospitality to strangers"],
+    "coast": ["a day of rest in every seven", "laws of first fruits and tithes", "a code of debts forgiven"],
+    "tent": ["laws of the well and the pasture", "a code of hospitality and blood-debt", "a day of rest in every seven"],
+    "mountain": ["oaths sworn on the high places", "a code of the boundary stone"],
+    "rivers": ["a written code of judgements", "laws of the temple tithe", "a code of debts forgiven"],
+    "highland": ["laws of truth and the broken oath", "laws of the clean fire"],
+    "sand": ["laws of the sacred months of truce", "a code of hospitality and blood-debt"]
+  }
+}

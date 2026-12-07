@@ -135,6 +135,7 @@ public class WorldTests
     public void WithheldRainBringsFamineAndFlight()
     {
         var sim = new Simulation(17);
+        sim.World.Religion.FreePowers = true;
         sim.RunYears(20);
         var w = sim.World;
         // The farming region with the most people.

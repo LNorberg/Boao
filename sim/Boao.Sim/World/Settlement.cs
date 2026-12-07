@@ -47,6 +47,24 @@ public sealed class Settlement
     /// <summary>The ruling person, or -1.</summary>
     public int Ruler { get; internal set; } = -1;
 
+    /// <summary>Tick the current ruler came to power (for regnal years).</summary>
+    public long RulerSince { get; internal set; }
+
+    /// <summary>What most people here believe.</summary>
+    public BeliefProfile Belief { get; internal set; } = null!;
+
+    /// <summary>How intensely they worship, 0..1. Feeds Presence.</summary>
+    public double Fervour { get => _fervour; internal set => _fervour = Math.Clamp(value, 0, 1); }
+    private double _fervour = 0.4;
+
+    /// <summary>Holiness of the place, from theophanies, signs, prophets and their graves.</summary>
+    public double Sanctity { get => _sanctity; internal set => _sanctity = Math.Clamp(value, 0, 5); }
+    private double _sanctity;
+
+    // The god whose priests last promised to turn away a disaster, and when (for disillusion).
+    internal int PromisedBy = -1;
+    internal long PromisedTick;
+
     // Famine episode bookkeeping.
     public bool InFamine { get; internal set; }
     internal long FamineStartTick;

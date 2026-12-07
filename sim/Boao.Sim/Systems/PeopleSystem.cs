@@ -116,6 +116,7 @@ public sealed class PeopleSystem : ISimSystem
         }
         if (heir.Settlement != s.Id) Families.MoveHousehold(w, heir, s.Id);
         s.Ruler = heir.Id;
+        s.RulerSince = ctx.Tick;
         if (current != null && heir.House != current.House) newDynasty = true;
 
         string title = w.RulerTitle(s, heir);
@@ -364,6 +365,8 @@ public sealed class PeopleSystem : ISimSystem
     private static int Importance(WorldState w, Settlement s, Person p)
     {
         if (s.Ruler == p.Id) return 100;
+        if (p.Prophet >= 0) return 85;
+        if (p.Follows >= 0 && w.Religion.Movements[p.Follows].Leader == p.Id) return 85;
         var ruler = w.PersonOrNull(s.Ruler);
         if (ruler != null)
         {

@@ -1,5 +1,6 @@
 using Boao.Sim.Events;
 using Boao.Sim.Systems;
+using Boao.Sim.World;
 
 namespace Boao.Sim.Commands;
 
@@ -33,6 +34,7 @@ public sealed record WeatherCommand(string RegionId, WeatherIntent Intent, int S
     public override bool Apply(TickContext ctx)
     {
         if (Seasons <= 0 || !ctx.World.Map.TryGet(RegionId, out var region)) return false;
+        if (!Powers.Spend(ctx, region.Index, Powers.WeatherCost * Math.Max(1, Seasons / 8.0))) return false;
         var c = ctx.World.Climate;
         c.Forcing[region.Index] = Intent == WeatherIntent.SendRain ? 1 : -1;
         c.ForcingTicksLeft[region.Index] = Seasons;

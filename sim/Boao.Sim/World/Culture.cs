@@ -56,7 +56,19 @@ public sealed class NameGenerator
         _reserved = new HashSet<string>(reserved.Select(n => n.ToLowerInvariant()));
     }
 
-    public bool IsReserved(string name) => _reserved.Contains(name.ToLowerInvariant());
+    /// <summary>
+    /// A canonical name, or one that visibly embeds one ("Abramsimon"): an exact match, a name
+    /// beginning with a reserved name of four letters or more, or containing one of five or more.
+    /// </summary>
+    public bool IsReserved(string name)
+    {
+        string n = name.ToLowerInvariant();
+        if (_reserved.Contains(n)) return true;
+        foreach (string r in _reserved)
+            if ((r.Length >= 4 && n.StartsWith(r, StringComparison.Ordinal)) || (r.Length >= 5 && n.Contains(r, StringComparison.Ordinal)))
+                return true;
+        return false;
+    }
 
     public string PersonName(Culture culture, Sex sex, Rng rng)
     {

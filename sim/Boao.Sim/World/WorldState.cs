@@ -14,6 +14,7 @@ public sealed class WorldState
     {
         Data = data;
         Climate = new ClimateState(data.Map.Regions.Count);
+        Religion.Presence = new double[data.Map.Regions.Count];
         for (int i = 0; i < data.Map.Regions.Count; i++)
             Climate.Moisture[i] = data.Map.Regions[i].Moisture;
     }
@@ -26,6 +27,10 @@ public sealed class WorldState
     public long Tick { get; internal set; }
 
     public ClimateState Climate { get; }
+
+    public ReligionState Religion { get; } = new();
+
+    public Chronicle Chronicle { get; } = new();
 
     /// <summary>Every settlement ever founded, including abandoned ones. Index = id.</summary>
     public List<Settlement> Settlements { get; } = new();
@@ -80,6 +85,9 @@ public sealed class WorldState
             FoundedTick = Tick, FoundedFrom = foundedFrom,
         };
         s.Type = type;
+        // A daughter settlement keeps its founders' gods; the starting world is set up separately.
+        s.Belief = foundedFrom >= 0 ? Settlements[foundedFrom].Belief.Clone() : new BeliefProfile(Religion.Deities.Count);
+        if (foundedFrom >= 0) s.Fervour = Settlements[foundedFrom].Fervour;
         Settlements.Add(s);
         return s;
     }

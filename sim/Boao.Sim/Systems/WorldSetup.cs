@@ -30,10 +30,13 @@ internal static class WorldSetup
         {
             var ruler = Families.RaiseHouse(w, rng, s, priestly: false);
             s.Ruler = ruler.Id;
+            s.RulerSince = -Families.Years(rng.Range(0, Math.Max(0, w.AgeYears(ruler) - 18)));
             int others = s.Livelihood == Livelihood.Herding ? 1 : 1 + Math.Min(3, (int)(s.Population / 60000));
             for (int k = 0; k < others; k++)
                 Families.RaiseHouse(w, rng, s, priestly: k == 0 && s.Type != SettlementType.Camp);
         }
+
+        BeliefSystem.Setup(w, rng);
 
         long people = (long)w.Settlements.Sum(s => s.Population);
         events.Publish(new WorldPopulated(w.Settlements.Count, people, w.Active.Count,

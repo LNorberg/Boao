@@ -9,14 +9,22 @@ public sealed record SettlementDef(
     string Id, string Name, int Region, int Culture, double Lon, double Lat,
     SettlementType Type, Livelihood Livelihood);
 
+/// <summary>A god of the starting world as authored in data/world/deities.json.</summary>
+public sealed record DeityDef(
+    string Id, string Name, string Epithet, Domain Domains, double[] Worship,
+    double Transcendence, double Personal, double Morality, int Culture);
+
 /// <summary>
 /// The static, hand-authored world: map, cultures and starting settlements. The same for every
 /// seed; seeds vary climate, demography and people.
 /// </summary>
 public sealed class WorldData
 {
-    private WorldData(WorldMap map, IReadOnlyList<Culture> cultures, IReadOnlyList<SettlementDef> settlements, NameGenerator names)
+    private WorldData(WorldMap map, IReadOnlyList<Culture> cultures, IReadOnlyList<SettlementDef> settlements, NameGenerator names,
+                      IReadOnlyList<DeityDef> deities, IReadOnlyList<string[]> lawForms)
     {
+        Deities = deities;
+        LawForms = lawForms;
         Map = map;
         Cultures = cultures;
         Settlements = settlements;
@@ -27,16 +35,21 @@ public sealed class WorldData
     public IReadOnlyList<Culture> Cultures { get; }
     public IReadOnlyList<SettlementDef> Settlements { get; }
     public NameGenerator Names { get; }
+    public IReadOnlyList<DeityDef> Deities { get; }
+
+    /// <summary>Per culture index: the concrete forms a revealed Law takes.</summary>
+    public IReadOnlyList<string[]> LawForms { get; }
 
     private static readonly Lazy<WorldData> Default = new(() => FromJson(
         DataFiles.ReadText("map/regions.json"),
         DataFiles.ReadText("world/cultures.json"),
-        DataFiles.ReadText("world/settlements.json")));
+        DataFiles.ReadText("world/settlements.json"),
+        DataFiles.ReadText("world/deities.json")));
 
     /// <summary>The embedded default world, loaded once (it is immutable).</summary>
     public static WorldData LoadDefault() => Default.Value;
 
-    public static WorldData FromJson(string mapJson, string culturesJson, string settlementsJson)
+    public static WorldData FromJson(string mapJson, string culturesJson, string settlementsJson, string deitiesJson)
     {
         var map = WorldMap.FromJson(mapJson);
         var options = new JsonSerializerOptions
@@ -76,7 +89,37 @@ public sealed class WorldData
                 s.LonLat[0], s.LonLat[1], s.Type, s.Livelihood));
         }
 
-        return new WorldData(map, cultures, settlements, new NameGenerator(cf.ReservedNames ?? new List<string>()));
+        var df = JsonSerializer.Deserialize<DeitiesFile>(deitiesJson, options)
+                 ?? throw new InvalidDataException("Deities file is empty.");
+        var names = new NameGenerator(cf.ReservedNames ?? new List<string>());
+        var deities = new List<DeityDef>();
+        foreach (var d in df.Deities)
+        {
+            if (deities.Any(x => x.Id == d.Id)) throw new InvalidDataException($"Duplicate deity '{d.Id}'.");
+            if (names.IsReserved(d.Name)) throw new InvalidDataException($"Deity '{d.Id}' has a reserved name.");
+            var domains = Domain.None;
+            foreach (var name in d.Domains)
+            {
+                if (!Enum.TryParse<Domain>(name, ignoreCase: true, out var dom) || dom == Domain.None)
+                    throw new InvalidDataException($"Deity '{d.Id}' has unknown domain '{name}'.");
+                domains |= dom;
+            }
+            var worship = new double[cultures.Count];
+            foreach (var (cid, w) in d.Worship)
+            {
+                int ci = cultures.FindIndex(c => c.Id == cid);
+                if (ci < 0) throw new InvalidDataException($"Deity '{d.Id}' is worshipped by unknown culture '{cid}'.");
+                worship[ci] = w;
+            }
+            int home = Array.IndexOf(worship, worship.Max());
+            deities.Add(new DeityDef(d.Id, d.Name, d.Epithet ?? "", domains, worship, d.Transcendence, d.Personal, d.Morality, home));
+        }
+        foreach (var c in cultures)
+            if (deities.All(d => d.Worship[c.Index] <= 0))
+                throw new InvalidDataException($"Culture '{c.Id}' worships no god.");
+
+        var lawForms = cultures.Select(c => df.LawForms.TryGetValue(c.Id, out var f) && f.Length > 0 ? f : new[] { "a code of commandments" }).ToList();
+        return new WorldData(map, cultures, settlements, names, deities, lawForms);
     }
 
     private sealed class CulturesFile
@@ -109,5 +152,23 @@ public sealed class WorldData
         public SettlementType Type { get; set; }
         public Livelihood Livelihood { get; set; }
         public string Culture { get; set; } = "";
+    }
+
+    private sealed class DeitiesFile
+    {
+        public List<DeityDto> Deities { get; set; } = new();
+        public Dictionary<string, string[]> LawForms { get; set; } = new();
+    }
+
+    private sealed class DeityDto
+    {
+        public string Id { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string? Epithet { get; set; }
+        public string[] Domains { get; set; } = Array.Empty<string>();
+        public Dictionary<string, double> Worship { get; set; } = new();
+        public double Transcendence { get; set; }
+        public double Personal { get; set; }
+        public double Morality { get; set; }
     }
 }
