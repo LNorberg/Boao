@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Boao.Sim: the simulation core. Pure C#, with no Godot dependency, so it can be
+    unit-tested and run headless. The Godot project references it as a library.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Boao.Sim</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Game data from /data is embedded so the CLI, tests and Godot exports all see the same files. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\**\*.json" LogicalName="data/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

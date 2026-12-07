@@ -60,10 +60,26 @@ There are other unseen forces in the world:
 
 ### 2.2 Divine powers
 
-Powers cost **Presence**, a resource that grows with how much people attend to the
-divine in places you have touched: prayer, sacrifice, devotion. Presence is not tied to any
-particular named god. It is attention aimed at the sky. Large acts are expensive, so the player
-must rely on people more than on miracles.
+Powers cost **Presence**. Large acts are expensive, so the player must rely on people more than
+on miracles.
+
+**Presence is regional** (decided). Each map region has its own Presence pool:
+
+- **Accrual:** a region gains Presence from devotion (prayer, sacrifice, pilgrimage) aimed at
+  any deity that people there credit with one of *your* acts. Devotion to gods whose
+  reputation rests only on natural events or human invention gives you nothing. Presence is
+  not tied to a particular named god: it is attention that, unknowingly, reaches you.
+- **Spending:** a power targeted at a region draws from that region's pool. Region-wide powers
+  draw from every region they touch.
+- **Diffusion:** a small share of each pool seeps to neighbouring regions along routes, and it
+  travels with migrants, traders and exiles. A diaspora carries your Presence into new lands.
+- **Baseline:** every region has a small floor that refills slowly, so cheap powers like
+  Dream and Sign work even where no one knows you. That is how a faith gets started somewhere new.
+- **Readability:** the Presence map lens shows pools as a heat map, and each power's targeting
+  preview shows its cost against the local pool.
+
+This makes geography theological. You are strong where you are remembered, and a people's
+conquest, exile or conversion moves where you can act.
 
 | Power | Scope | Example effect | Notes |
 |---|---|---|---|
@@ -100,8 +116,9 @@ dreams. Belief changes only through the human **Interpretation System** (§5).
   on a painted map, like grand-strategy games. Regions are better than hexes for routes and borders.
 - Each region holds: terrain, water (river / rain / spring / oasis), soil fertility, climate
   variance, carrying capacity, settlements, routes and sacred sites.
-- **Generation:** a hand-authored base map with procedural variation (settlement seeds,
-  river behaviour, climate drift). Later, optional fully procedural worlds.
+- **Generation (decided):** a **hand-authored** base map and Bronze Age starting state, stored
+  as data in `/data/map`. Seeds vary only climate, demographic noise and individual people,
+  never geography. Procedural maps remain a possible late extra, not a design target.
 
 ### 3.2 Time
 
@@ -272,12 +289,32 @@ A **prophet** is any named person who publicly claims revelation. Origins:
 | **Political** | Claims revelation for advantage (ambition and cunning high) |
 | **Inherited** | Claims to continue a previous prophet's mission |
 
-**Message fidelity.** When the player uses Voice, they choose a **message** built from
-components such as *"turn from other gods"*, *"care for the poor"*, *"leave this city"*,
-*"this land is yours"*, *"judgement is coming"*, *"I am the god of all peoples"*,
-or *"build me a house"*. The recipient *distorts* it based on their traits and
-beliefs. A zealous prophet hardens it, a merciful one softens it, an ambitious one
-bends it toward themselves. The player never fully controls the message.
+**Revelation themes (decided).** When the player uses Voice (or a strong Dream), they pick
+**one or two themes** from a fixed set, plus an optional target (a person, place or people)
+where the theme takes one:
+
+| Theme | Gist | Optional target |
+|---|---|---|
+| **Exclusivity** | Turn from other gods | — |
+| **Justice** | Care for the poor, the widow, the stranger | — |
+| **Purity** | Be set apart; keep clean what is holy | — |
+| **Departure** | Leave this place | A destination region |
+| **Promise** | This land / this line is yours | A region or lineage |
+| **Judgement** | Doom is coming on the wicked | A person, city or polity |
+| **Repentance** | Return and be spared | A people |
+| **Kingship** | Anoint or reject a ruler | A person |
+| **Sanctuary** | Build me a house | A site |
+| **Universality** | I am the god of all peoples | — |
+| **Hope** | Deliverance and restoration will come | A people |
+| **Law** | Live by these commandments | — |
+
+Themes are deliberately coarse. Detail comes from the human who receives them.
+
+**Message fidelity.** The recipient *distorts* the themes based on their traits and beliefs. A
+zealous prophet hardens them, a merciful one softens them, an ambitious one bends them toward
+themselves, and a sceptic may not proclaim them at all. Their culture supplies the concrete
+content: *Law* becomes a dietary code in one society and a sabbath in another. The player never
+fully controls the message.
 
 **Prophet lifecycle:**
 
@@ -481,10 +518,15 @@ carnelian and malachite. Minimal animation, with emphasis on legibility at many 
 
 ## 11. Milestones
 
-### M0 — Skeleton
+### M0 — Skeleton ✅
 
 - Repo layout, `Boao.Sim` library, CLI runner, Godot project referencing it.
 - Seeded RNG, tick loop, event bus, Ledger dump to text.
+- Delivered: per-system RNG streams; phase-ordered pipeline; input log and exact replay;
+  hand-authored 21-region starter map (`data/map/regions.json`, embedded in the sim);
+  placeholder AR(1) climate with droughts and floods; the **Weather** power with its true cause
+  recorded in the Ledger; Godot screen with schematic map, speed controls and live Ledger, the
+  sim on a background thread. Full 2,700-year run: about 30 ms headless.
 
 ### M1 — Living world (no religion yet)
 
@@ -533,18 +575,16 @@ something.
 
 ## 12. Open questions
 
-1. **Presence economy:** should Presence be global, or regional (you are "strong" only where
-   you are worshipped)? Regional is more interesting but harder to read.
-2. **Player goals in a sandbox:** do we offer optional self-set "aspirations" (e.g. *"a faith
+Resolved: Presence is regional (§2.2), revelation uses a fixed set of themes (§5.4), and the
+starting map and state are hand-authored (§3.1).
+
+1. **Player goals in a sandbox:** do we offer optional self-set "aspirations" (e.g. *"a faith
    that remembers you correctly"*) with no win state?
-3. **How much does the player choose message content** for Voice: free composition from
-   components, or a small set of themes?
-4. **Starting state:** fixed hand-authored Bronze Age start, or generated?
-5. **Women's roles and agency:** matriarchs, prophetesses, priestesses and queens are
+2. **Women's roles and agency:** matriarchs, prophetesses, priestesses and queens are
    historically present. Make sure role availability is driven by the simulated culture rather than hard-coded.
-6. **Map scale vs. performance:** how many regions and named persons before the deep-time
+3. **Map scale vs. performance:** how many regions and named persons before the deep-time
    run becomes too slow for "watchable" speeds?
-7. **Art pipeline:** generated portraits (layered sprites) vs. abstract seals or icons.
+4. **Art pipeline:** generated portraits (layered sprites) vs. abstract seals or icons.
 
 ---
 
