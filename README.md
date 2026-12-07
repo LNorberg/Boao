@@ -5,9 +5,11 @@ A desktop god-game / social simulation set in the ancient Near East, from the Br
 You are a hidden god. People can't see you, only what you do, and they interpret it. From those interpretations come prophets, covenants, scriptures and schisms. Familiar stories echo through the simulation. They are never scripted.
 
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
-- Status: **M0 (skeleton)**: deterministic tick loop, event Ledger, hand-authored starter map, placeholder climate, and the Weather power.
+- Status: **M0 (skeleton) + real map**: deterministic tick loop, event Ledger, a real-geography map of 31 regions, placeholder climate, and the Weather power.
 
-![M0 screen](docs/img/m0.png)
+![The world map](docs/img/map.png)
+
+![Zoomed to the Levant: the Hill Country selected, your drought recorded in gold](docs/img/map-levant.png)
 
 ## Layout
 
@@ -17,6 +19,7 @@ sim/Boao.Sim.Tests   xUnit tests (determinism, replay, map validation, climate)
 sim/Boao.Sim.Cli     headless runner: simulate centuries in milliseconds
 game/                Godot 4.7 (.NET) project: rendering, UI, input
 data/                game data (map, later archetypes, names, grammars), embedded into Boao.Sim
+tools/mapgen/        map generator: real geography in, map assets out
 docs/                design documents
 ```
 
@@ -49,13 +52,33 @@ Open `game/project.godot` in the Godot .NET editor and press Play. Or, from the 
 godot --path game
 ```
 
-Click a region, then use **Send rain** or **Withhold rain**. The Ledger on the right shows what truly happened. Divine acts are marked with ✦ and in gold, and a drought you caused is recorded with its real cause.
+Scroll to zoom, drag to pan, click a region to select it. Then use **Send rain** or **Withhold rain**. **Terrain** and **Moisture** switch the map lens, and red hatching marks a drought. The Ledger on the right shows what truly happened. Divine acts are marked with ✦ and in gold, and a drought you caused is recorded with its real cause.
 
 Smoke test: run for a few seconds, cast one drought, save a screenshot and quit:
 
 ```bash
-godot --path game -- --screenshot=out.png
+godot --path game -- --screenshot=out.png --focus=hill_country:3
 ```
+
+## Map
+
+The map is generated from real geography by `tools/mapgen/build_map.py`:
+
+- **Inputs:** `tools/mapgen/regions_src.json` (hand-authored names, climate and anchor points per region), Natural Earth coastlines, rivers and lakes, and ETOPO1 elevation. Modern reservoirs and canals are left out.
+- **Regions:** each land pixel goes to the region it is cheapest to *travel* to from that region's anchors, so ridges and deserts become borders.
+- **Outputs:** `data/map/regions.json` (for the sim: neighbours, label positions, areas), plus `game/assets/map/terrain.jpg` (the painted relief) and `regions.png` (the region ID raster the game uses for borders, picking and overlays).
+
+To change the map, edit `regions_src.json` and regenerate. It needs Python 3.10+, numpy, pillow, scipy and scikit-image. Downloads are cached in `tools/mapgen/.cache`.
+
+```bash
+python3 tools/mapgen/build_map.py --preview preview.png
+```
+
+## Credits
+
+- Coastlines, rivers and lakes: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Elevation: ETOPO1, NOAA National Centers for Environmental Information (Amante & Eakins 2009), via NOAA CoastWatch ERDDAP (public domain).
+- Map lettering: [Cinzel](https://github.com/NDISCOVER/Cinzel) by Natanael Gama, SIL Open Font License 1.1 (`game/assets/fonts/Cinzel-OFL.txt`).
 
 ## Principles
 

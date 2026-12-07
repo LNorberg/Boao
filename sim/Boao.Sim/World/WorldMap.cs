@@ -65,6 +65,9 @@ public sealed class WorldMap
                 MoistureVariance = Check01(dto.MoistureVariance, dto.Id, "moistureVariance"),
                 X = dto.Pos[0],
                 Y = dto.Pos[1],
+                Lon = dto.LonLat is { Length: 2 } ? dto.LonLat[0] : 0,
+                Lat = dto.LonLat is { Length: 2 } ? dto.LonLat[1] : 0,
+                AreaKm2 = dto.AreaKm2,
             });
         }
 
@@ -116,6 +119,8 @@ public sealed class WorldMap
         public double Moisture { get; set; }
         public double MoistureVariance { get; set; }
         public float[]? Pos { get; set; }
+        public double[]? LonLat { get; set; }
+        public double AreaKm2 { get; set; }
         public List<string>? Neighbours { get; set; }
     }
 }

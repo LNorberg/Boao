@@ -119,6 +119,14 @@ dreams. Belief changes only through the human **Interpretation System** (§5).
 - **Generation (decided):** a **hand-authored** base map and Bronze Age starting state, stored
   as data in `/data/map`. Seeds vary only climate, demographic noise and individual people,
   never geography. Procedural maps remain a possible late extra, not a design target.
+- **Implementation:** real geography (Natural Earth coastlines and rivers, ETOPO1 relief) with
+  hand-authored regions. `tools/mapgen/regions_src.json` names each region and gives its climate
+  and anchor points. The generator assigns land by travel cost from the anchors, so mountains form
+  borders, and bakes a painted relief map and a region ID raster. The game draws borders, selection
+  and data lenses with a shader over the ID raster. 31 regions in v1, from the Cataracts to the Far
+  Highlands and from Cilicia to the Southern Highlands.
+- **Known simplifications:** modern coastlines (the ancient Persian Gulf reached further
+  north-west, and the Delta coast has moved). These could be hand-corrected in the generator later.
 
 ### 3.2 Time
 

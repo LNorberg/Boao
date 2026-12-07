@@ -16,3 +16,6 @@ export_presets.cfg
 .idea/
 .DS_Store
 Thumbs.db
+
+# Map generator download cache
+tools/mapgen/.cache/

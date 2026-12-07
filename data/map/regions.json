@@ -1,10 +1,23 @@
 {
-  "version": 1,
+  "version": 2,
+  "generatedBy": "tools/mapgen/build_map.py from tools/mapgen/regions_src.json. Do not edit by hand.",
   "canvas": {
-    "width": 1000,
-    "height": 720
+    "width": 2636,
+    "height": 2100
   },
-  "notes": "Hand-authored starter map (M0). Stylised Near East. Positions are hand-placed schematic canvas coordinates (x east, y south), not true geography. Moisture/variance are climate parameters: mean effective water 0..1 and per-season noise.",
+  "projection": {
+    "type": "equirectangular",
+    "lon": [
+      24.0,
+      54.0
+    ],
+    "lat": [
+      18.0,
+      39.0
+    ],
+    "pixelsPerDegree": 100,
+    "lonScale": 0.878817
+  },
   "regions": [
     {
       "id": "delta",
@@ -15,9 +28,14 @@
       "moisture": 0.85,
       "moistureVariance": 0.04,
       "pos": [
-        90,
-        470
+        616,
+        839
       ],
+      "lonLat": [
+        31.02,
+        30.61
+      ],
+      "areaKm2": 51778,
       "neighbours": [
         "upper_river",
         "western_sands",
@@ -34,12 +52,43 @@
       "moisture": 0.8,
       "moistureVariance": 0.05,
       "pos": [
-        140,
-        700
+        607,
+        1171
       ],
+      "lonLat": [
+        30.91,
+        27.29
+      ],
+      "areaKm2": 181610,
       "neighbours": [
         "delta",
-        "western_sands"
+        "cataracts",
+        "western_sands",
+        "red_hills",
+        "wilderness"
+      ]
+    },
+    {
+      "id": "cataracts",
+      "name": "The Cataracts",
+      "terrain": "valley",
+      "water": "river",
+      "fertility": 0.45,
+      "moisture": 0.5,
+      "moistureVariance": 0.05,
+      "pos": [
+        671,
+        1904
+      ],
+      "lonLat": [
+        31.64,
+        19.95
+      ],
+      "areaKm2": 283655,
+      "neighbours": [
+        "upper_river",
+        "western_sands",
+        "red_hills"
       ]
     },
     {
@@ -51,12 +100,41 @@
       "moisture": 0.15,
       "moistureVariance": 0.04,
       "pos": [
-        40,
-        610
+        271,
+        1404
       ],
+      "lonLat": [
+        27.09,
+        24.95
+      ],
+      "areaKm2": 684197,
       "neighbours": [
         "delta",
-        "upper_river"
+        "upper_river",
+        "cataracts"
+      ]
+    },
+    {
+      "id": "red_hills",
+      "name": "The Red Hills",
+      "terrain": "desert",
+      "water": "spring",
+      "fertility": 0.05,
+      "moisture": 0.1,
+      "moistureVariance": 0.04,
+      "pos": [
+        1005,
+        1709
+      ],
+      "lonLat": [
+        35.44,
+        21.91
+      ],
+      "areaKm2": 146077,
+      "neighbours": [
+        "upper_river",
+        "cataracts",
+        "wilderness"
       ]
     },
     {
@@ -68,13 +146,20 @@
       "moisture": 0.15,
       "moistureVariance": 0.05,
       "pos": [
-        200,
-        600
+        871,
+        980
       ],
+      "lonLat": [
+        33.92,
+        29.2
+      ],
+      "areaKm2": 48676,
       "neighbours": [
         "delta",
+        "upper_river",
+        "red_hills",
         "southern_steppe",
-        "spice_road"
+        "coastal_plain"
       ]
     },
     {
@@ -86,9 +171,14 @@
       "moisture": 0.3,
       "moistureVariance": 0.08,
       "pos": [
-        290,
-        510
+        941,
+        847
       ],
+      "lonLat": [
+        34.71,
+        30.52
+      ],
+      "areaKm2": 23418,
       "neighbours": [
         "wilderness",
         "coastal_plain",
@@ -106,15 +196,20 @@
       "moisture": 0.6,
       "moistureVariance": 0.07,
       "pos": [
-        190,
-        350
+        931,
+        764
       ],
+      "lonLat": [
+        34.6,
+        31.36
+      ],
+      "areaKm2": 8903,
       "neighbours": [
         "delta",
+        "wilderness",
         "southern_steppe",
         "hill_country",
-        "northern_hills",
-        "cedar_coast"
+        "northern_hills"
       ]
     },
     {
@@ -126,14 +221,19 @@
       "moisture": 0.55,
       "moistureVariance": 0.09,
       "pos": [
-        290,
-        410
+        978,
+        764
       ],
+      "lonLat": [
+        35.13,
+        31.36
+      ],
+      "areaKm2": 6873,
       "neighbours": [
         "southern_steppe",
         "coastal_plain",
         "rift",
-        "northern_hills"
+        "eastern_plateau"
       ]
     },
     {
@@ -145,14 +245,18 @@
       "moisture": 0.55,
       "moistureVariance": 0.06,
       "pos": [
-        380,
-        340
+        1018,
+        659
       ],
+      "lonLat": [
+        35.59,
+        32.41
+      ],
+      "areaKm2": 3836,
       "neighbours": [
         "hill_country",
         "eastern_plateau",
-        "northern_hills",
-        "garden_oasis"
+        "northern_hills"
       ]
     },
     {
@@ -164,12 +268,19 @@
       "moisture": 0.4,
       "moistureVariance": 0.09,
       "pos": [
-        470,
-        420
+        1083,
+        778
       ],
+      "lonLat": [
+        36.33,
+        31.21
+      ],
+      "areaKm2": 38288,
       "neighbours": [
         "southern_steppe",
+        "hill_country",
         "rift",
+        "northern_hills",
         "garden_oasis",
         "inner_steppe",
         "spice_road"
@@ -184,13 +295,18 @@
       "moisture": 0.65,
       "moistureVariance": 0.07,
       "pos": [
-        290,
-        260
+        1006,
+        588
       ],
+      "lonLat": [
+        35.45,
+        33.12
+      ],
+      "areaKm2": 5458,
       "neighbours": [
         "coastal_plain",
-        "hill_country",
         "rift",
+        "eastern_plateau",
         "cedar_coast",
         "garden_oasis"
       ]
@@ -204,14 +320,19 @@
       "moisture": 0.7,
       "moistureVariance": 0.06,
       "pos": [
-        330,
-        140
+        1018,
+        543
       ],
+      "lonLat": [
+        35.59,
+        33.56
+      ],
+      "areaKm2": 6820,
       "neighbours": [
-        "coastal_plain",
         "northern_hills",
         "garden_oasis",
-        "great_bend"
+        "northern_plain",
+        "copper_isle"
       ]
     },
     {
@@ -223,36 +344,90 @@
       "moisture": 0.5,
       "moistureVariance": 0.07,
       "pos": [
-        440,
-        240
+        1091,
+        532
       ],
+      "lonLat": [
+        36.42,
+        33.67
+      ],
+      "areaKm2": 19771,
       "neighbours": [
-        "rift",
         "eastern_plateau",
         "northern_hills",
         "cedar_coast",
-        "inner_steppe",
+        "northern_plain",
+        "inner_steppe"
+      ]
+    },
+    {
+      "id": "northern_plain",
+      "name": "The Northern Plain",
+      "terrain": "plain",
+      "water": "rain",
+      "fertility": 0.7,
+      "moisture": 0.55,
+      "moistureVariance": 0.07,
+      "pos": [
+        1122,
+        334
+      ],
+      "lonLat": [
+        36.77,
+        35.66
+      ],
+      "areaKm2": 36076,
+      "neighbours": [
+        "cedar_coast",
+        "garden_oasis",
+        "cilician_plain",
+        "great_bend",
+        "inner_steppe"
+      ]
+    },
+    {
+      "id": "cilician_plain",
+      "name": "The Cilician Plain",
+      "terrain": "coast",
+      "water": "rain",
+      "fertility": 0.7,
+      "moisture": 0.65,
+      "moistureVariance": 0.06,
+      "pos": [
+        993,
+        155
+      ],
+      "lonLat": [
+        35.3,
+        37.45
+      ],
+      "areaKm2": 60923,
+      "neighbours": [
+        "northern_plain",
+        "copper_isle",
         "great_bend"
       ]
     },
     {
-      "id": "inner_steppe",
-      "name": "The Inner Steppe",
-      "terrain": "steppe",
-      "water": "oasis",
-      "fertility": 0.2,
-      "moisture": 0.25,
-      "moistureVariance": 0.09,
+      "id": "copper_isle",
+      "name": "The Copper Isle",
+      "terrain": "hills",
+      "water": "rain",
+      "fertility": 0.55,
+      "moisture": 0.5,
+      "moistureVariance": 0.07,
       "pos": [
-        570,
-        270
+        809,
+        397
       ],
+      "lonLat": [
+        33.21,
+        35.02
+      ],
+      "areaKm2": 9477,
       "neighbours": [
-        "eastern_plateau",
-        "garden_oasis",
-        "great_bend",
-        "middle_rivers",
-        "empty_interior"
+        "cedar_coast",
+        "cilician_plain"
       ]
     },
     {
@@ -264,15 +439,20 @@
       "moisture": 0.6,
       "moistureVariance": 0.07,
       "pos": [
-        520,
-        110
+        1322,
+        202
       ],
+      "lonLat": [
+        39.05,
+        36.98
+      ],
+      "areaKm2": 113037,
       "neighbours": [
-        "cedar_coast",
-        "garden_oasis",
-        "inner_steppe",
+        "northern_plain",
+        "cilician_plain",
         "northern_heights",
-        "middle_rivers"
+        "inner_steppe",
+        "lake_highlands"
       ]
     },
     {
@@ -284,13 +464,48 @@
       "moisture": 0.65,
       "moistureVariance": 0.07,
       "pos": [
-        760,
-        110
+        1672,
+        267
       ],
+      "lonLat": [
+        43.03,
+        36.33
+      ],
+      "areaKm2": 94805,
       "neighbours": [
         "great_bend",
+        "inner_steppe",
         "middle_rivers",
-        "eastern_mountains"
+        "eastern_mountains",
+        "lake_highlands"
+      ]
+    },
+    {
+      "id": "inner_steppe",
+      "name": "The Inner Steppe",
+      "terrain": "steppe",
+      "water": "oasis",
+      "fertility": 0.2,
+      "moisture": 0.25,
+      "moistureVariance": 0.09,
+      "pos": [
+        1338,
+        601
+      ],
+      "lonLat": [
+        39.23,
+        32.98
+      ],
+      "areaKm2": 239998,
+      "neighbours": [
+        "eastern_plateau",
+        "garden_oasis",
+        "northern_plain",
+        "great_bend",
+        "northern_heights",
+        "middle_rivers",
+        "empty_interior",
+        "spice_road"
       ]
     },
     {
@@ -302,15 +517,21 @@
       "moisture": 0.75,
       "moistureVariance": 0.05,
       "pos": [
-        780,
-        300
+        1732,
+        596
       ],
+      "lonLat": [
+        43.71,
+        33.03
+      ],
+      "areaKm2": 161555,
       "neighbours": [
-        "inner_steppe",
-        "great_bend",
         "northern_heights",
+        "inner_steppe",
         "southern_marshes",
-        "eastern_mountains"
+        "eastern_mountains",
+        "reed_plain",
+        "empty_interior"
       ]
     },
     {
@@ -322,12 +543,18 @@
       "moisture": 0.85,
       "moistureVariance": 0.05,
       "pos": [
-        900,
-        450
+        1893,
+        824
       ],
+      "lonLat": [
+        45.55,
+        30.76
+      ],
+      "areaKm2": 111171,
       "neighbours": [
         "middle_rivers",
-        "eastern_mountains",
+        "reed_plain",
+        "pearl_coast",
         "empty_interior"
       ]
     },
@@ -340,49 +567,110 @@
       "moisture": 0.6,
       "moistureVariance": 0.08,
       "pos": [
-        930,
-        270
+        2007,
+        427
       ],
+      "lonLat": [
+        46.84,
+        34.73
+      ],
+      "areaKm2": 113486,
       "neighbours": [
         "northern_heights",
         "middle_rivers",
-        "southern_marshes"
+        "reed_plain",
+        "far_highlands",
+        "lake_highlands"
       ]
     },
     {
-      "id": "spice_road",
-      "name": "The Spice Road",
-      "terrain": "desert",
-      "water": "oasis",
-      "fertility": 0.2,
-      "moisture": 0.2,
+      "id": "reed_plain",
+      "name": "The Reed Plain",
+      "terrain": "floodplain",
+      "water": "river",
+      "fertility": 0.8,
+      "moisture": 0.7,
       "moistureVariance": 0.06,
       "pos": [
-        440,
-        590
+        2177,
+        690
       ],
+      "lonLat": [
+        48.78,
+        32.09
+      ],
+      "areaKm2": 92438,
       "neighbours": [
-        "wilderness",
-        "southern_steppe",
-        "eastern_plateau",
-        "southern_highlands",
-        "empty_interior"
+        "middle_rivers",
+        "southern_marshes",
+        "eastern_mountains",
+        "far_highlands"
       ]
     },
     {
-      "id": "southern_highlands",
-      "name": "The Southern Highlands",
-      "terrain": "desert",
-      "water": "spring",
-      "fertility": 0.25,
-      "moisture": 0.2,
+      "id": "far_highlands",
+      "name": "The Far Highlands",
+      "terrain": "mountains",
+      "water": "rain",
+      "fertility": 0.45,
+      "moisture": 0.45,
+      "moistureVariance": 0.08,
+      "pos": [
+        2496,
+        838
+      ],
+      "lonLat": [
+        52.41,
+        30.62
+      ],
+      "areaKm2": 169293,
+      "neighbours": [
+        "eastern_mountains",
+        "reed_plain"
+      ]
+    },
+    {
+      "id": "lake_highlands",
+      "name": "The Lake Highlands",
+      "terrain": "mountains",
+      "water": "rain",
+      "fertility": 0.45,
+      "moisture": 0.6,
       "moistureVariance": 0.07,
       "pos": [
-        520,
-        700
+        1768,
+        82
       ],
+      "lonLat": [
+        44.12,
+        38.17
+      ],
+      "areaKm2": 95180,
       "neighbours": [
-        "spice_road",
+        "great_bend",
+        "northern_heights",
+        "eastern_mountains"
+      ]
+    },
+    {
+      "id": "pearl_coast",
+      "name": "The Pearl Coast",
+      "terrain": "coast",
+      "water": "spring",
+      "fertility": 0.3,
+      "moisture": 0.25,
+      "moistureVariance": 0.05,
+      "pos": [
+        2145,
+        1310
+      ],
+      "lonLat": [
+        48.41,
+        25.89
+      ],
+      "areaKm2": 218754,
+      "neighbours": [
+        "southern_marshes",
         "empty_interior"
       ]
     },
@@ -395,14 +683,92 @@
       "moisture": 0.08,
       "moistureVariance": 0.05,
       "pos": [
-        730,
-        590
+        1858,
+        1626
       ],
+      "lonLat": [
+        45.15,
+        22.73
+      ],
+      "areaKm2": 789072,
       "neighbours": [
         "inner_steppe",
+        "middle_rivers",
         "southern_marshes",
+        "pearl_coast",
+        "spice_road",
+        "palm_oases",
+        "southern_highlands"
+      ]
+    },
+    {
+      "id": "spice_road",
+      "name": "The Spice Road",
+      "terrain": "desert",
+      "water": "oasis",
+      "fertility": 0.2,
+      "moisture": 0.2,
+      "moistureVariance": 0.06,
+      "pos": [
+        1089,
+        1042
+      ],
+      "lonLat": [
+        36.4,
+        28.57
+      ],
+      "areaKm2": 128995,
+      "neighbours": [
+        "southern_steppe",
+        "eastern_plateau",
+        "inner_steppe",
+        "empty_interior",
+        "palm_oases"
+      ]
+    },
+    {
+      "id": "palm_oases",
+      "name": "The Palm Oases",
+      "terrain": "desert",
+      "water": "oasis",
+      "fertility": 0.35,
+      "moisture": 0.22,
+      "moistureVariance": 0.06,
+      "pos": [
+        1308,
+        1311
+      ],
+      "lonLat": [
+        38.89,
+        25.88
+      ],
+      "areaKm2": 196253,
+      "neighbours": [
+        "empty_interior",
         "spice_road",
         "southern_highlands"
+      ]
+    },
+    {
+      "id": "southern_highlands",
+      "name": "The Southern Highlands",
+      "terrain": "desert",
+      "water": "spring",
+      "fertility": 0.25,
+      "moisture": 0.2,
+      "moistureVariance": 0.07,
+      "pos": [
+        1426,
+        1714
+      ],
+      "lonLat": [
+        40.23,
+        21.86
+      ],
+      "areaKm2": 129043,
+      "neighbours": [
+        "empty_interior",
+        "palm_oases"
       ]
     }
   ]

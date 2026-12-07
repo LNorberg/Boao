@@ -10,8 +10,35 @@ public class MapTests
     {
         Assert.Contains("map/regions.json", DataFiles.List());
         var map = WorldMap.LoadDefault();
-        Assert.True(map.Regions.Count >= 20);
+        Assert.True(map.Regions.Count >= 30);
         Assert.Equal("The Delta", map.Get("delta").Name);
+    }
+
+    [Fact]
+    public void RegionsSitWhereTheyShould()
+    {
+        // Generated from real geography: spot-check a few label positions and areas.
+        var map = WorldMap.LoadDefault();
+        var delta = map.Get("delta");
+        Assert.InRange(delta.Lon, 29.5, 32.5);
+        Assert.InRange(delta.Lat, 30.0, 31.6);
+        var babylon = map.Get("middle_rivers");
+        Assert.InRange(babylon.Lon, 42.5, 46.0);
+        Assert.InRange(babylon.Lat, 31.5, 34.5);
+        Assert.All(map.Regions, r => Assert.True(r.AreaKm2 > 1000, $"{r.Id} has area {r.AreaKm2}"));
+        Assert.True(map.Get("rift").AreaKm2 < map.Get("empty_interior").AreaKm2);
+    }
+
+    [Fact]
+    public void ExpectedNeighboursAreLinked()
+    {
+        var map = WorldMap.LoadDefault();
+        bool Linked(string a, string b) => map.Get(a).Neighbours.Contains(map.Get(b).Index);
+        Assert.True(Linked("delta", "upper_river"));
+        Assert.True(Linked("hill_country", "rift"));
+        Assert.True(Linked("middle_rivers", "southern_marshes"));
+        Assert.True(Linked("copper_isle", "cedar_coast"));   // sea link
+        Assert.False(Linked("delta", "middle_rivers"));
     }
 
     [Fact]

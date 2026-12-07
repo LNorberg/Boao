@@ -7,8 +7,8 @@ using Godot;
 namespace Boao.Game;
 
 /// <summary>
-/// M0 main screen: date and speed controls, schematic map, region panel with the Weather
-/// power, and a live feed of the Ledger (true history).
+/// Main screen: date, lens and speed controls; the world map; a region panel with the Weather
+/// power; and a live feed of the Ledger (true history).
 /// </summary>
 public partial class Main : Control
 {
@@ -43,21 +43,33 @@ public partial class Main : Control
         _runner.TicksPerSecond = SimRunner.Speeds[2];
         ShowRegion(-1);
 
-        // Smoke test / docs helper: `godot --path game -- --screenshot=out.png` runs four seconds
-        // at 25 yr/s with one divine drought, saves a screenshot and quits.
+        // Smoke test / docs helper: `godot --path game -- --screenshot=out.png [--focus=REGION[:ZOOM]]`
+        // runs a few decades, casts one divine drought, saves a screenshot and quits.
+        string? shot = null, focus = null;
         foreach (string arg in OS.GetCmdlineUserArgs())
-            if (arg.StartsWith("--screenshot="))
-                RunScreenshot(arg["--screenshot=".Length..]);
+        {
+            if (arg.StartsWith("--screenshot=")) shot = arg["--screenshot=".Length..];
+            else if (arg.StartsWith("--focus=")) focus = arg["--focus=".Length..];
+        }
+        if (shot != null) RunScreenshot(shot, focus);
     }
 
-    private async void RunScreenshot(string path)
+    private async void RunScreenshot(string path, string? focus)
     {
         _runner.TicksPerSecond = SimRunner.Speeds[4];
         _speedButtons[4].ButtonPressed = true;
         await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
+        _runner.TicksPerSecond = SimRunner.Speeds[3];   // slow down so the drought is visible
+        _speedButtons[3].ButtonPressed = true;
         int hills = _runner.Map.Get("hill_country").Index;
         _map.Select(hills);
         CastWeather(WeatherIntent.WithholdRain);
+        if (focus != null)
+        {
+            var parts = focus.Split(':');
+            float zoom = parts.Length > 1 ? float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture) : 4f;
+            _map.FocusOn(_runner.Map.Get(parts[0]).Index, zoom);
+        }
         await ToSignal(GetTree().CreateTimer(3.0), SceneTreeTimer.SignalName.Timeout);
         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
         var err = GetViewport().GetTexture().GetImage().SavePng(path);
@@ -71,7 +83,7 @@ public partial class Main : Control
         if (snap != null)
         {
             _date.Text = snap.Date.ToString();
-            _map.Show(snap);
+            _map.ShowSnapshot(snap);
             if (_map.Selected >= 0) ShowRegion(_map.Selected);
         }
 
@@ -107,6 +119,15 @@ public partial class Main : Control
         _date = new Label { CustomMinimumSize = new Vector2(200, 0) };
         top.AddChild(_date);
         top.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+
+        var lensGroup = new ButtonGroup();
+        foreach (var lens in Enum.GetValues<MapLens>())
+        {
+            var b = new Button { Text = lens.ToString(), ToggleMode = true, ButtonGroup = lensGroup, ButtonPressed = lens == MapLens.Terrain };
+            b.Pressed += () => _map.Lens = lens;
+            top.AddChild(b);
+        }
+        top.AddChild(new VSeparator());
 
         var group = new ButtonGroup();
         var buttons = new Button[SimRunner.Speeds.Length];
@@ -166,7 +187,7 @@ public partial class Main : Control
         bool drought = snap?.InDrought[index] ?? false;
         _regionInfo.Text =
             $"[b]{r.Name}[/b]\n" +
-            $"{r.Terrain} · water: {r.Water} · fertility {r.Fertility:P0}\n" +
+            $"{r.Terrain} · water: {r.Water} · fertility {r.Fertility:P0} · {r.AreaKm2:N0} km²\n" +
             $"Moisture now {moisture:P0} (usual {r.Moisture:P0})" +
             (drought ? "  [color=#ff7a5c]· in drought[/color]" : "");
     }

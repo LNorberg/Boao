@@ -26,9 +26,16 @@ public sealed class Region
     /// <summary>Per-season climate noise (standard deviation).</summary>
     public required double MoistureVariance { get; init; }
 
-    /// <summary>Schematic map position (x east, y south) on the map canvas.</summary>
+    /// <summary>Label position in map pixels (x east, y south): the region's most interior point.</summary>
     public required float X { get; init; }
     public required float Y { get; init; }
+
+    /// <summary>Longitude and latitude of the label position, in degrees.</summary>
+    public double Lon { get; init; }
+    public double Lat { get; init; }
+
+    /// <summary>Land area in square kilometres (0 if the map data does not say).</summary>
+    public double AreaKm2 { get; init; }
 
     public int[] Neighbours { get; internal set; } = Array.Empty<int>();
 
