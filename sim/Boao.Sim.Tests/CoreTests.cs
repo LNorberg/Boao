@@ -67,6 +67,14 @@ public class SimDateTests
     public void RunStartsIn2000Bce() => Assert.Equal("2000 BCE, Spring", new SimDate(0).ToString());
 
     [Fact]
+    public void TicksBeforeTheStartAreEarlierYears()
+    {
+        Assert.Equal("2001 BCE, Winter", new SimDate(-1).ToString());
+        Assert.Equal("2001 BCE, Spring", new SimDate(-4).ToString());
+        Assert.Equal("2002 BCE, Winter", new SimDate(-5).ToString());
+    }
+
+    [Fact]
     public void SeasonsAdvanceWithinAYear()
     {
         Assert.Equal("2000 BCE, Winter", new SimDate(3).ToString());

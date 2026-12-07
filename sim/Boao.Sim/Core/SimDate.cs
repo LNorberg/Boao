@@ -19,9 +19,10 @@ public readonly record struct SimDate(long Tick)
 
     public static long EndTick => (long)(EndAstronomicalYear - StartAstronomicalYear + 1) * TicksPerYear;
 
-    public long AstronomicalYear => StartAstronomicalYear + Tick / TicksPerYear;
+    // Floor division: ticks before the start (births of the first generation) are negative.
+    public long AstronomicalYear => StartAstronomicalYear + (long)Math.Floor(Tick / (double)TicksPerYear);
 
-    public Season Season => (Season)(Tick % TicksPerYear);
+    public Season Season => (Season)(((Tick % TicksPerYear) + TicksPerYear) % TicksPerYear);
 
     public bool IsBce => AstronomicalYear <= 0;
 

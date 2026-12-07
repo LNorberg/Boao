@@ -74,11 +74,11 @@ public sealed record Married(int A, int B, int Settlement, Significance Level, s
     public override string Describe() => Text;
 }
 
-public sealed record RulerSucceeded(int Settlement, int NewRuler, int OldRuler, bool NewDynasty, string Text) : SimEvent
+public sealed record RulerSucceeded(int Settlement, int NewRuler, int OldRuler, bool NewDynasty, Significance Level, string Text) : SimEvent
 {
     public override Cause Cause => Cause.Human;
     public override string Kind => "ruler.succeeded";
-    public override Significance Significance => Significance.Major;
+    public override Significance Significance => Level;
     public override string Describe() => Text;
 }
 
@@ -86,7 +86,7 @@ public sealed record HouseholdMigrated(int Head, int From, int To, string Text) 
 {
     public override Cause Cause => Cause.Human;
     public override string Kind => "household.migrated";
-    public override Significance Significance => Significance.Major;
+    public override Significance Significance => Significance.Normal;
     public override string Describe() => Text;
 }
 

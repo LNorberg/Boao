@@ -44,8 +44,14 @@ public partial class MapView : Control
     private MapLens _lens = MapLens.Terrain;
 
     public event Action<int>? RegionSelected;
+    public event Action<int>? SettlementSelected;
 
     public int Selected { get; private set; } = -1;
+    public int SelectedSettlement { get; private set; } = -1;
+    public WorldSnapshot? Snapshot => _snapshot;
+
+    /// <summary>Zoom relative to the fitted whole-map view (1 = whole map).</summary>
+    public float RelativeZoom => _zoom / _fitZoom;
     public int Hovered { get; private set; } = -1;
     public float Zoom => _zoom;
     public Vector2 Offset => _offset;
@@ -109,11 +115,40 @@ public partial class MapView : Control
         RefreshData();
     }
 
-    public void Select(int region)
+    public void Select(int region, bool notify = true)
     {
         Selected = region;
         RefreshData();
-        RegionSelected?.Invoke(region);
+        if (notify) RegionSelected?.Invoke(region);
+    }
+
+    public void SelectSettlement(int id)
+    {
+        SelectedSettlement = id;
+        _labels?.QueueRedraw();
+    }
+
+    /// <summary>Whether a settlement's marker is drawn at the current zoom.</summary>
+    public bool MarkerVisible(SettlementView s) =>
+        !s.Abandoned && (s.Type >= SettlementType.Town || RelativeZoom >= 1.3f || s.Id == SelectedSettlement);
+
+    /// <summary>The visible settlement nearest a screen position, within a few pixels; -1 if none.</summary>
+    public int SettlementAt(Vector2 screen)
+    {
+        if (_snapshot == null) return -1;
+        int best = -1;
+        float bestDist = 10f;
+        foreach (var s in _snapshot.Settlements)
+        {
+            if (!MarkerVisible(s)) continue;
+            float d = MapToScreen(new Vector2((float)s.X, (float)s.Y)).DistanceTo(screen);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = s.Id;
+            }
+        }
+        return best;
     }
 
     /// <summary>Centres the view on a region at the given zoom (relative to the fitted view).</summary>
@@ -163,8 +198,10 @@ public partial class MapView : Control
                 {
                     if (_dragging && !_dragMoved && b.ButtonIndex == MouseButton.Left)
                     {
+                        int town = SettlementAt(b.Position);
                         int hit = RegionAt(b.Position);
-                        if (hit >= 0) Select(hit);
+                        if (town >= 0) SettlementSelected?.Invoke(town);
+                        else if (hit >= 0) Select(hit);
                     }
                     _dragging = false;
                 }
@@ -280,6 +317,68 @@ public partial class MapView : Control
 
         public override void _Draw()
         {
+            var placed = new List<Rect2>();
+            DrawRegionNames(placed);
+            DrawSettlements(new List<Rect2>());
+        }
+
+        private static readonly Color Marker = new(0.2f, 0.12f, 0.06f);
+        private static readonly Color MarkerFill = new(0.97f, 0.93f, 0.82f);
+        private static readonly Color Famine = new(0.85f, 0.18f, 0.1f);
+
+        private void DrawSettlements(List<Rect2> placed)
+        {
+            var snap = _view.Snapshot;
+            if (snap == null) return;
+            float rel = _view.RelativeZoom;
+            var font = ThemeDB.FallbackFont;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.GetTicksMsec() / 250f);
+
+            // Larger places first, so their names win the space.
+            foreach (var s in snap.Settlements.OrderByDescending(s => s.Type).ThenByDescending(s => s.Population))
+            {
+                if (!_view.MarkerVisible(s)) continue;
+                var p = _view.MapToScreen(new Vector2((float)s.X, (float)s.Y));
+                if (p.X < -50 || p.Y < -50 || p.X > Size.X + 50 || p.Y > Size.Y + 50) continue;
+
+                float r = s.Type switch { SettlementType.City => 5.5f, SettlementType.Town => 4f, _ => 3f } * Mathf.Clamp(0.8f + rel * 0.1f, 0.9f, 1.4f);
+                if (s.InFamine) DrawArc(p, r + 4 + 2 * pulse, 0, Mathf.Tau, 24, Famine with { A = 0.5f + 0.5f * pulse }, 2f, true);
+                if (s.Id == _view.SelectedSettlement) DrawArc(p, r + 5, 0, Mathf.Tau, 24, Gold, 2.5f, true);
+
+                if (s.Livelihood == Livelihood.Herding)
+                {
+                    // A tent.
+                    var tri = new[] { p + new Vector2(0, -r * 1.3f), p + new Vector2(r * 1.2f, r), p + new Vector2(-r * 1.2f, r) };
+                    DrawColoredPolygon(tri, MarkerFill);
+                    DrawPolyline(new[] { tri[0], tri[1], tri[2], tri[0] }, Marker, 1.5f, true);
+                }
+                else
+                {
+                    DrawCircle(p, r, MarkerFill);
+                    DrawArc(p, r, 0, Mathf.Tau, 20, Marker, 1.5f, true);
+                    if (s.Type == SettlementType.City) DrawCircle(p, r * 0.45f, Marker);
+                }
+
+                bool named = s.Id == _view.SelectedSettlement || s.Type switch
+                {
+                    SettlementType.City => true,
+                    SettlementType.Town => rel >= 1.6f,
+                    _ => rel >= 2.6f,
+                };
+                if (!named) continue;
+                int size = s.Type == SettlementType.City ? 15 : s.Type == SettlementType.Town ? 13 : 12;
+                var textSize = font.GetStringSize(s.Name, HorizontalAlignment.Left, -1, size);
+                var pos = p + new Vector2(r + 4, size * 0.35f);
+                var rect = new Rect2(pos - new Vector2(0, size), textSize).Grow(2);
+                if (s.Id != _view.SelectedSettlement && placed.Any(o => o.Intersects(rect))) continue;
+                placed.Add(rect);
+                DrawStringOutline(font, pos, s.Name, HorizontalAlignment.Left, -1, size, 4, Halo);
+                DrawString(font, pos, s.Name, HorizontalAlignment.Left, -1, size, s.Id == _view.SelectedSettlement ? Gold : Marker);
+            }
+        }
+
+        private void DrawRegionNames(List<Rect2> placed)
+        {
             var map = _view.Map;
             float zoom = _view.Zoom;
             int size = Mathf.Clamp(Mathf.RoundToInt(10 + 9 * zoom), 12, 24);
@@ -289,7 +388,8 @@ public partial class MapView : Control
             var order = Enumerable.Range(0, map.Regions.Count)
                 .OrderByDescending(i => i == _view.Selected || i == _view.Hovered)
                 .ThenByDescending(i => map.Regions[i].AreaKm2);
-            var placed = new List<Rect2>();
+            // Region names recede as the view closes in on settlements.
+            float fade = Mathf.Clamp(1.4f - 0.2f * _view.RelativeZoom, 0.55f, 1f);
 
             foreach (int i in order)
             {
@@ -306,8 +406,8 @@ public partial class MapView : Control
                 placed.Add(rect);
 
                 var pos = new Vector2(p.X - 250, p.Y + size * 0.35f);
-                DrawStringOutline(_font, pos, r.Name, HorizontalAlignment.Center, 500, size, 5, Halo);
-                DrawString(_font, pos, r.Name, HorizontalAlignment.Center, 500, size, emphasised ? Gold : Ink);
+                DrawStringOutline(_font, pos, r.Name, HorizontalAlignment.Center, 500, size, 5, Halo with { A = Halo.A * fade });
+                DrawString(_font, pos, r.Name, HorizontalAlignment.Center, 500, size, emphasised ? Gold : Ink with { A = fade });
             }
         }
     }

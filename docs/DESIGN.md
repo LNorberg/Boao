@@ -536,12 +536,48 @@ carnelian and malachite. Minimal animation, with emphasis on legibility at many 
   recorded in the Ledger; Godot screen with schematic map, speed controls and live Ledger, the
   sim on a background thread. Full 2,700-year run: about 30 ms headless.
 
-### M1 — Living world (no religion yet)
+### M1 — Living world (no religion yet) ✅
 
 - Small map (Levant + one river valley, about 40 regions, about 10 settlements).
 - Populations, households, named persons with lineage, births, deaths and marriages.
 - Abstract economy, famine and migration.
 - Map view with settlements and a person inspector.
+- Delivered, on the full real map rather than a small one:
+  - **Data:** 81 hand-placed starting settlements (`data/world/settlements.json`, each checked
+    against the region raster by the map generator) and 8 cultures (`data/world/cultures.json`)
+    with syllable name banks, house-name formats and a list of reserved canonical names that are
+    never generated.
+  - **Economy:** each region has farm and herd capacities. Yield per head falls as a settlement
+    nears its share of capacity and swings with moisture; river land is the most sensitive and
+    springs the least. Stores carry up to four seasons and spoil. Shortage raises deaths and
+    lowers births, so populations are Malthusian and sit near capacity. Prolonged hunger is a
+    famine. Hungry people leave for better-fed neighbouring regions (herders range two regions
+    away), joining a settlement or founding one; empty places are abandoned, and their survivors
+    join the nearest neighbour. Villages grow into towns and towns into cities.
+  - **People:** named persons are the notable families of each settlement: its ruler's house, a
+    priestly house where there is a shrine, and one or two others. They age, marry (within and
+    between neighbouring settlements, with alliances between ruling families and no marriage of
+    close kin), have children, and die of age, hunger, childbirth or in infancy.
+  - **Culture decides roles:** succession is agnatic or cognatic; lineage is patrilineal or
+    matrilineal; residence after marriage is patrilocal or matrilocal. So queens, matrilineal
+    houses and husbands who move to their wife's town all arise from data, not code (see open
+    question 2). Heirs are found by primogeniture through each line in turn, then siblings'
+    lines, then the house; when a line fails, the strongest local house takes over, or a new
+    family rises.
+  - **Bounded detail:** junior lines (adults far from rule or headship, with spouse and young
+    children) fade back into the common folk once a settlement has more named people than its
+    size warrants. Genealogies stay complete; about 1,500 people are simulated individually at
+    any time.
+  - **Significance:** every event is Minor (family life, and the politics of villages and
+    camps), Normal or Major (successions in towns and cities). The default Ledger shows about 12
+    events a year.
+  - **UI:** settlement markers by type and livelihood, famine rings, names by zoom; a hypertext
+    inspector for regions, settlements, persons and houses (with the house's line as a tree);
+    a clickable Ledger with a Family life filter.
+  - **Performance:** a full 2,700-year run takes about 12 s headless (about 230 years a second),
+    against 30 ms for M0. That is ample for play (the fastest speed is 100 years a second), but
+    M4's deep time needs a profiling pass: marriage matching and resident lookups are the
+    likely costs.
 
 ### M2 — Gods and belief (the MVP)
 
@@ -590,8 +626,11 @@ starting map and state are hand-authored (§3.1).
    that remembers you correctly"*) with no win state?
 2. **Women's roles and agency:** matriarchs, prophetesses, priestesses and queens are
    historically present. Make sure role availability is driven by the simulated culture rather than hard-coded.
+   *M1:* rule, lineage and residence already come from culture data. Religious roles must follow
+   the same pattern in M2.
 3. **Map scale vs. performance:** how many regions and named persons before the deep-time
-   run becomes too slow for "watchable" speeds?
+   run becomes too slow for "watchable" speeds? *M1:* 31 regions, about 130 settlements and
+   about 1,500 living named persons run at about 230 years a second.
 4. **Art pipeline:** generated portraits (layered sprites) vs. abstract seals or icons.
 
 ---

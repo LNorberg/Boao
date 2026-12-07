@@ -22,6 +22,7 @@ public partial class SimRunner : Node
     public static readonly int[] Speeds = { 0, 2, 4, 20, 100, 400 };
 
     private readonly ConcurrentQueue<SimEvent> _newEvents = new();
+    private readonly object _lock = new();
     private Simulation _sim = null!;
     private Thread? _thread;
     private volatile bool _stopping;
@@ -53,6 +54,15 @@ public partial class SimRunner : Node
 
     public bool TryDequeueEvent(out SimEvent e) => _newEvents.TryDequeue(out e!);
 
+    /// <summary>
+    /// Reads live simulation state from the main thread, pausing the sim thread meanwhile.
+    /// Keep the query short and return copies, never live objects.
+    /// </summary>
+    public T Query<T>(System.Func<Simulation, T> query)
+    {
+        lock (_lock) return query(_sim);
+    }
+
     public override void _ExitTree()
     {
         _stopping = true;
@@ -78,12 +88,14 @@ public partial class SimRunner : Node
                 continue;
             }
 
-            int before = _sim.Ledger.Count;
-            _sim.Step();
+            lock (_lock)
+            {
+                int before = _sim.Ledger.Count;
+                _sim.Step();
+                for (int i = before; i < _sim.Ledger.Count; i++) _newEvents.Enqueue(_sim.Ledger.Entries[i]);
+                _latest = _sim.CreateSnapshot();
+            }
             owed -= 1;
-
-            for (int i = before; i < _sim.Ledger.Count; i++) _newEvents.Enqueue(_sim.Ledger.Entries[i]);
-            _latest = _sim.CreateSnapshot();
         }
     }
 }

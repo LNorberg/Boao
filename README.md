@@ -5,20 +5,22 @@ A desktop god-game / social simulation set in the ancient Near East, from the Br
 You are a hidden god. People can't see you, only what you do, and they interpret it. From those interpretations come prophets, covenants, scriptures and schisms. Familiar stories echo through the simulation. They are never scripted.
 
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
-- Status: **M0 (skeleton) + real map**: deterministic tick loop, event Ledger, a real-geography map of 31 regions, placeholder climate, and the Weather power.
+- Status: **M1 (living world)**: a real-geography map of 31 regions with about 80 starting settlements in 8 cultures; an abstract farming and herding economy with famine, migration, new foundings and abandonment; named people who marry, have children, die and succeed to rule by their culture's customs; houses that rise and die out. No religion yet: that is M2.
 
 ![The world map](docs/img/map.png)
 
-![Zoomed to the Levant: the Hill Country selected, your drought recorded in gold](docs/img/map-levant.png)
+![Zoomed to the Levant: your drought over the Hill Country, famine rings on its villages, and the town of Kesalon in the inspector](docs/img/map-levant.png)
+
+![A house and its line, in the inspector](docs/img/house.png)
 
 ## Layout
 
 ```
 sim/Boao.Sim         simulation core: pure C#, no Godot dependency
-sim/Boao.Sim.Tests   xUnit tests (determinism, replay, map validation, climate)
+sim/Boao.Sim.Tests   xUnit tests (determinism, replay, map, climate, population, families)
 sim/Boao.Sim.Cli     headless runner: simulate centuries in milliseconds
 game/                Godot 4.7 (.NET) project: rendering, UI, input
-data/                game data (map, later archetypes, names, grammars), embedded into Boao.Sim
+data/                game data (map, settlements, cultures and name banks), embedded into Boao.Sim
 tools/mapgen/        map generator: real geography in, map assets out
 docs/                design documents
 ```
@@ -42,7 +44,7 @@ Run a full history (2000 BCE to 700 CE) headless, withholding rain from the Hill
 dotnet run --project sim/Boao.Sim.Cli -c Release -- --seed 7 --full --weather hill_country:dry:8@10 --ledger ledger.txt
 ```
 
-The runner prints speed, event counts by kind and true cause, and a Ledger hash. The same seed and inputs always give the same hash.
+The runner prints speed, event counts by kind and true cause, events per year by significance, and a Ledger hash. The same seed and inputs always give the same hash. Add `--report-every 100` to print settlements, population, named people, houses and famines every 100 years. A full run takes about 12 seconds.
 
 ## Game
 
@@ -52,13 +54,19 @@ Open `game/project.godot` in the Godot .NET editor and press Play. Or, from the 
 godot --path game
 ```
 
-Scroll to zoom, drag to pan, click a region to select it. Then use **Send rain** or **Withhold rain**. **Terrain** and **Moisture** switch the map lens, and red hatching marks a drought. The Ledger on the right shows what truly happened. Divine acts are marked with ✦ and in gold, and a drought you caused is recorded with its real cause.
+Scroll to zoom, drag to pan. Circles are farming settlements (a dot inside marks a city); tents are herders' camps. Smaller places and names appear as you zoom in, and a pulsing red ring marks famine. Click a settlement or a region to open it in the inspector. Every name there is a link: follow a town to its ruler, the ruler to their parents, children and house, and the house to its family tree. **Back** retraces your steps.
+
+**Send rain** and **Withhold rain** act on the region of whatever you are inspecting. **Terrain** and **Moisture** switch the map lens, and red hatching marks a drought.
+
+The Ledger below the inspector shows what truly happened, and each line links to its subject. Divine acts are marked with ✦ and in gold, turning points (successions in towns and cities) are bold, and routine family life is hidden unless you switch on **Family life**.
 
 Smoke test: run for a few seconds, cast one drought, save a screenshot and quit:
 
 ```bash
 godot --path game -- --screenshot=out.png --focus=hill_country:3
 ```
+
+`--focus` also opens the region's largest settlement in the inspector; add `--inspect=ruler` or `--inspect=house` to open its ruler or the ruler's house instead.
 
 ## Map
 

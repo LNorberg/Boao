@@ -98,6 +98,7 @@ public class WorldTests
             if (p.IsAlive && p.Spouse >= 0)
             {
                 var spouse = w.Persons[p.Spouse];
+                Assert.True(spouse.IsAlive, $"{p.Name} is married to {spouse.Name}, who is {spouse.Status}");
                 Assert.Equal(p.Id, spouse.Spouse);
                 Assert.NotEqual(p.Sex, spouse.Sex);
                 Assert.False(w.CloseKin(p, spouse), $"{p.Name} married close kin {spouse.Name}");

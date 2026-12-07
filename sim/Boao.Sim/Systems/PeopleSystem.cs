@@ -70,7 +70,6 @@ public sealed class PeopleSystem : ISimSystem
         var s = w.Settlements[p.Settlement];
         string standing = w.Standing(p);
         bool isRuler = s.Ruler == p.Id;
-        bool rulerSpouse = s.Ruler >= 0 && w.Persons[s.Ruler].Spouse == p.Id;
         int age = (int)w.AgeYears(p);
         Families.Bury(w, p, ctx.Tick, cause);
 
@@ -83,9 +82,13 @@ public sealed class PeopleSystem : ISimSystem
         string text = cause == DeathCause.Infancy
             ? $"{p.Name}, child of {ParentNames(w, p)}, dies in {s.Name}."
             : $"{p.Name}, {standing}, dies{how} at {age}.";
-        var level = isRuler ? Significance.Major : rulerSpouse ? Significance.Normal : Significance.Minor;
+        // The succession that follows is the turning point; the death itself is ordinary history.
+        var level = isRuler && IsMajorPlace(s) ? Significance.Normal : Significance.Minor;
         ctx.Events.Publish(new PersonDied(p.Id, s.Id, cause, level, text));
     }
+
+    /// <summary>Towns and cities make history; the politics of villages and camps is family life.</summary>
+    private static bool IsMajorPlace(Settlement s) => s.Type >= SettlementType.Town;
 
     // ------------------------------------------------------------------ succession
 
@@ -124,7 +127,8 @@ public sealed class PeopleSystem : ISimSystem
             : newDynasty
                 ? $"{current.Name}'s line fails in {s.Name}: {heir.Name}{heirHouse}{child} becomes {title}."
                 : $"{heir.Name}{child} succeeds {current.Name} as {title} of {s.Name}.";
-        ctx.Events.Publish(new RulerSucceeded(s.Id, heir.Id, current?.Id ?? -1, newDynasty, text));
+        var level = IsMajorPlace(s) ? Significance.Major : newDynasty ? Significance.Normal : Significance.Minor;
+        ctx.Events.Publish(new RulerSucceeded(s.Id, heir.Id, current?.Id ?? -1, newDynasty, level, text));
     }
 
     // ------------------------------------------------------------------ marriage
@@ -225,7 +229,8 @@ public sealed class PeopleSystem : ISimSystem
         string text = alliance
             ? $"Marriage alliance: {a.Name} of {homeA.Name} weds {b.Name} of {homeB.Name}."
             : $"{a.Name} weds {b.Name} in {w.Settlements[a.Settlement].Name}.";
-        var level = alliance || royal ? Significance.Normal : Significance.Minor;
+        bool major = IsMajorPlace(homeA) || IsMajorPlace(homeB);
+        var level = (alliance || royal) && major ? Significance.Normal : Significance.Minor;
         ctx.Events.Publish(new Married(a.Id, b.Id, a.Settlement, level, text));
     }
 
@@ -250,7 +255,7 @@ public sealed class PeopleSystem : ISimSystem
 
             var culture = w.Cultures[mother.Culture];
             Sex sex = ctx.Rng.Chance(0.5) ? Sex.Male : Sex.Female;
-            var child = w.AddPerson(w.Data.Names.PersonName(culture, sex, ctx.Rng), sex, ctx.Tick, culture.Index, s.Id,
+            var child = w.AddPerson(ChildName(w, ctx.Rng, culture, sex, father, mother), sex, ctx.Tick, culture.Index, s.Id,
                                     WorldState.InheritTraits(father, mother, ctx.Rng), father.Id, mother.Id,
                                     Families.ChildHouse(culture, father, mother));
             bool royal = s.Ruler == father.Id || s.Ruler == mother.Id;
@@ -258,10 +263,22 @@ public sealed class PeopleSystem : ISimSystem
             string text = royal
                 ? $"{kind}, {child.Name}, is born to {w.RulerTitle(s, w.Persons[s.Ruler])} {w.Persons[s.Ruler].Name} of {s.Name}."
                 : $"{kind}, {child.Name}, is born to {father.Name} and {mother.Name} in {s.Name}.";
-            ctx.Events.Publish(new PersonBorn(child.Id, father.Id, mother.Id, s.Id, royal ? Significance.Normal : Significance.Minor, text));
+            // Heirs matter when they inherit; a birth, even a royal one, is family life.
+            ctx.Events.Publish(new PersonBorn(child.Id, father.Id, mother.Id, s.Id, Significance.Minor, text));
 
             if (ctx.Rng.Chance(ChildbirthDeath)) Die(ctx, mother, DeathCause.Childbirth);
         }
+    }
+
+    /// <summary>A name not already borne by a parent or a sibling, so a family's lines stay legible.</summary>
+    private static string ChildName(WorldState w, Rng rng, Culture culture, Sex sex, Person father, Person mother)
+    {
+        var taken = new HashSet<string> { father.Name, mother.Name };
+        foreach (int c in mother.Children) taken.Add(w.Persons[c].Name);
+        foreach (int c in father.Children) taken.Add(w.Persons[c].Name);
+        string name = w.Data.Names.PersonName(culture, sex, rng);
+        for (int i = 0; i < 8 && taken.Contains(name); i++) name = w.Data.Names.PersonName(culture, sex, rng);
+        return name;
     }
 
     // ------------------------------------------------------------------ houses
@@ -323,8 +340,12 @@ public sealed class PeopleSystem : ISimSystem
                 if (excess <= 0) break;
                 if (!p.IsAlive) continue;
                 var unit = new List<Person> { p };
-                if (p.Spouse >= 0 && w.Persons[p.Spouse] is { IsAlive: true } sp && sp.Settlement == s.Id && Importance(w, s, sp) < 50)
+                if (p.Spouse >= 0 && w.Persons[p.Spouse] is { IsAlive: true } sp)
+                {
+                    // A couple fades together or not at all.
+                    if (sp.Settlement != s.Id || Importance(w, s, sp) >= 50) continue;
                     unit.Add(sp);
+                }
                 foreach (int cid in p.Children)
                 {
                     var c = w.Persons[cid];

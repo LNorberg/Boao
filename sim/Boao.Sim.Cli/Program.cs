@@ -38,6 +38,8 @@ sw.Stop();
 double years = endTick / (double)SimDate.TicksPerYear;
 Console.WriteLine($"Reached {sim.Date} in {sw.Elapsed.TotalMilliseconds:F0} ms ({years / Math.Max(sw.Elapsed.TotalSeconds, 1e-9):N0} years/s)");
 Console.WriteLine($"Ledger: {sim.Ledger.Count} events, hash {sim.Ledger.ComputeHash()[..16]}");
+Console.WriteLine("  per year: " + string.Join(", ", sim.Ledger.Entries.GroupBy(e => e.Significance).OrderBy(g => g.Key)
+    .Select(g => $"{g.Key} {g.Count() / years:0.0}")));
 foreach (var g in sim.Ledger.Entries.GroupBy(e => (e.Kind, e.Cause)).OrderBy(g => g.Key.Kind).ThenBy(g => g.Key.Cause))
     Console.WriteLine($"  {g.Key.Kind,-16} {g.Key.Cause,-8} {g.Count(),6}");
 
