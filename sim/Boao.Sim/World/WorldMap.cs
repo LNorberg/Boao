@@ -9,17 +9,35 @@ public sealed class WorldMap
 {
     private readonly Dictionary<string, Region> _byId;
 
-    private WorldMap(IReadOnlyList<Region> regions, float width, float height)
+    private readonly ProjectionDto? _projection;
+
+    private WorldMap(IReadOnlyList<Region> regions, float width, float height, ProjectionDto? projection)
     {
         Regions = regions;
         Width = width;
         Height = height;
+        _projection = projection;
         _byId = regions.ToDictionary(r => r.Id);
     }
 
     public IReadOnlyList<Region> Regions { get; }
     public float Width { get; }
     public float Height { get; }
+
+    /// <summary>Converts longitude/latitude to map pixels (x east, y south).</summary>
+    public (float X, float Y) Project(double lon, double lat)
+    {
+        var p = _projection ?? throw new InvalidOperationException("Map data has no projection.");
+        return ((float)((lon - p.Lon[0]) * p.LonScale * p.PixelsPerDegree),
+                (float)((p.Lat[1] - lat) * p.PixelsPerDegree));
+    }
+
+    /// <summary>Converts map pixels back to longitude/latitude.</summary>
+    public (double Lon, double Lat) Unproject(float x, float y)
+    {
+        var p = _projection ?? throw new InvalidOperationException("Map data has no projection.");
+        return (p.Lon[0] + x / (p.LonScale * p.PixelsPerDegree), p.Lat[1] - y / p.PixelsPerDegree);
+    }
 
     public Region this[int index] => Regions[index];
 
@@ -68,6 +86,8 @@ public sealed class WorldMap
                 Lon = dto.LonLat is { Length: 2 } ? dto.LonLat[0] : 0,
                 Lat = dto.LonLat is { Length: 2 } ? dto.LonLat[1] : 0,
                 AreaKm2 = dto.AreaKm2,
+                FarmCapacity = dto.FarmCapacity,
+                HerdCapacity = dto.HerdCapacity,
             });
         }
 
@@ -90,7 +110,9 @@ public sealed class WorldMap
                 if (!regions[n].Neighbours.Contains(r.Index))
                     throw new InvalidDataException($"Neighbour link '{r.Id}' -> '{regions[n].Id}' is not mirrored.");
 
-        return new WorldMap(regions, file.Canvas?.Width ?? 1000, file.Canvas?.Height ?? 720);
+        if (file.Projection is { } pr && (pr.Lon is not { Length: 2 } || pr.Lat is not { Length: 2 } || pr.PixelsPerDegree <= 0))
+            throw new InvalidDataException("Map projection is incomplete.");
+        return new WorldMap(regions, file.Canvas?.Width ?? 1000, file.Canvas?.Height ?? 720, file.Projection);
     }
 
     private static double Check01(double v, string id, string field) =>
@@ -100,7 +122,16 @@ public sealed class WorldMap
     {
         public int Version { get; set; }
         public CanvasDto? Canvas { get; set; }
+        public ProjectionDto? Projection { get; set; }
         public List<RegionDto>? Regions { get; set; }
+    }
+
+    private sealed class ProjectionDto
+    {
+        public double[] Lon { get; set; } = Array.Empty<double>();
+        public double[] Lat { get; set; } = Array.Empty<double>();
+        public double PixelsPerDegree { get; set; }
+        public double LonScale { get; set; } = 1;
     }
 
     private sealed class CanvasDto
@@ -121,6 +152,8 @@ public sealed class WorldMap
         public float[]? Pos { get; set; }
         public double[]? LonLat { get; set; }
         public double AreaKm2 { get; set; }
+        public double FarmCapacity { get; set; }
+        public double HerdCapacity { get; set; }
         public List<string>? Neighbours { get; set; }
     }
 }

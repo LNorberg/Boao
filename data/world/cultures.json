@@ -1,0 +1,107 @@
+{
+  "notes": [
+    "Peoples of the starting world. Names are invented from per-culture syllable sets.",
+    "succession: agnatic = eldest son, then brothers, then the male line;",
+    "            cognatic = eldest child of either sex, then siblings, then the house.",
+    "lineage: patrilineal or matrilineal (which house children belong to).",
+    "residence: patrilocal or matrilocal (whose settlement a married couple lives in)."
+  ],
+  "cultures": [
+    {
+      "id": "river", "name": "The River People",
+      "succession": "cognatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["Ne", "Se", "Ka", "Ta", "Me", "Hu", "Pe", "Kha", "Wen", "Ib", "Ren", "Sa", "Djed", "Ha"],
+        "middles": ["fer", "ben", "mes", "het", "nakh", "rem", "seb", "tep", "kau", "nub", "shed", "wer"],
+        "male": ["", "u", "en", "et", "ib"],
+        "female": ["et", "it", "a", "nefer"],
+        "houses": ["House of {0}"]
+      }
+    },
+    {
+      "id": "nubian", "name": "The Bow People",
+      "succession": "cognatic", "lineage": "matrilineal", "residence": "matrilocal",
+      "names": {
+        "onsets": ["Ka", "Ter", "Wa", "Ni", "Ar", "Me", "Ta", "Bi", "Ko", "Sha"],
+        "middles": ["ri", "nek", "ma", "wat", "kas", "ru", "lo", "tek", "ham"],
+        "male": ["", "e", "an", "ok"],
+        "female": ["a", "e", "ika", "ete"],
+        "houses": ["Line of {0}"]
+      }
+    },
+    {
+      "id": "coast", "name": "The Coast People",
+      "succession": "agnatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["A", "Ba", "Ya", "Ma", "Sha", "Ta", "Hi", "Za", "Ki", "Ab", "Ad", "Ha", "Ri", "Ne"],
+        "middles": ["dun", "bal", "mil", "ram", "sur", "rib", "kal", "hor", "dad", "sim", "kur", "nat"],
+        "male": ["", "u", "an", "on", "im"],
+        "female": ["at", "a", "it", "ah"],
+        "houses": ["House of {0}", "Sons of {0}"]
+      }
+    },
+    {
+      "id": "tent", "name": "The Tent People",
+      "succession": "agnatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["Ya", "Zi", "Am", "Su", "Ha", "Bi", "Ish", "La", "Mu", "Ka", "Ze", "Yar"],
+        "middles": ["mur", "lim", "dan", "rum", "tar", "kib", "hun", "zar", "bal", "sid"],
+        "male": ["", "um", "an", "u"],
+        "female": ["a", "at", "ina", "ah"],
+        "houses": ["Clan of {0}", "Tents of {0}"]
+      }
+    },
+    {
+      "id": "mountain", "name": "The Mountain People",
+      "succession": "agnatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["Tu", "Ke", "Ar", "Sha", "Hu", "Ta", "Ki", "Pu", "Te", "Ag", "Ur"],
+        "middles": ["shat", "ri", "kel", "ten", "hep", "mit", "zan", "dur", "kup", "wa"],
+        "male": ["", "i", "e", "eni", "ar"],
+        "female": ["a", "e", "uni", "kia"],
+        "houses": ["House of {0}"]
+      }
+    },
+    {
+      "id": "rivers", "name": "The Two-Rivers People",
+      "succession": "agnatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["En", "Lu", "Ur", "Shu", "Ib", "Na", "Ku", "Gi", "Ma", "Ri", "Ea", "Ni", "Ish", "Zu"],
+        "middles": ["gal", "dug", "sin", "mer", "kal", "nam", "bar", "tum", "zid", "ra", "lil", "kur"],
+        "male": ["", "u", "um", "ar", "an"],
+        "female": ["at", "tum", "a", "itum"],
+        "houses": ["House of {0}"]
+      }
+    },
+    {
+      "id": "highland", "name": "The Highland People",
+      "succession": "cognatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["Hu", "Ki", "Shi", "Te", "Pi", "Ata", "Hal", "Ku", "Ana", "Ze"],
+        "middles": ["ban", "tir", "luh", "pak", "mar", "hish", "nap", "rat", "kut", "sun"],
+        "male": ["", "ak", "ir", "ush"],
+        "female": ["a", "e", "ina", "ush"],
+        "houses": ["House of {0}"]
+      }
+    },
+    {
+      "id": "sand", "name": "The Sand People",
+      "succession": "agnatic", "lineage": "patrilineal", "residence": "patrilocal",
+      "names": {
+        "onsets": ["Ha", "Wa", "Sa", "Ka", "Ra", "Qa", "Ja", "Ma", "Na", "Ba", "Dha", "Ta"],
+        "middles": ["dib", "mal", "hir", "tam", "lak", "sab", "rud", "nam", "fal", "zim"],
+        "male": ["", "ib", "an", "ud"],
+        "female": ["a", "at", "ah", "iya"],
+        "houses": ["Banu {0}", "Kin of {0}"]
+      }
+    }
+  ],
+  "reservedNames": [
+    "Abraham", "Abram", "Sarah", "Sarai", "Isaac", "Ishmael", "Hagar", "Jacob", "Esau", "Joseph",
+    "Moses", "Musa", "Aaron", "Miriam", "Joshua", "David", "Dawud", "Solomon", "Sulayman", "Elijah",
+    "Isaiah", "Jeremiah", "Ezekiel", "Daniel", "Jesus", "Isa", "Yeshua", "Mary", "Maryam", "Paul",
+    "Muhammad", "Ahmad", "Ali", "Fatima", "Khadija", "Aisha", "Noah", "Nuh", "Adam", "Eve", "Hawa",
+    "Ibrahim", "Ismail", "Yusuf", "Yaqub", "Ishaq", "Harun", "Ilyas", "Yahya", "John", "Peter",
+    "Zarathustra", "Zoroaster", "Gilgamesh", "Enoch", "Idris", "Lot", "Lut", "Job", "Ayyub", "Jonah", "Yunus"
+  ]
+}

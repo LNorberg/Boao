@@ -404,6 +404,23 @@ def rivers_raster(rivers) -> np.ndarray:
 
 # ----------------------------------------------------------------------------- main
 
+def check_settlements(ids, regions):
+    """Every settlement in data/world/settlements.json must lie in (or within 4 px of) its region."""
+    path = ROOT / "data/world/settlements.json"
+    if not path.exists():
+        return
+    index = {r["id"]: i + 1 for i, r in enumerate(regions)}
+    errors = []
+    for s in json.loads(path.read_text(encoding="utf-8"))["settlements"]:
+        x, y = (int(v) for v in to_px(*s["lonLat"]))
+        window = ids[max(0, y - 4):y + 5, max(0, x - 4):x + 5]
+        if index.get(s["region"]) not in window:
+            errors.append(f"{s['id']} at {s['lonLat']} is not in region {s['region']}")
+    if errors:
+        sys.exit("Settlement check failed:\n  " + "\n  ".join(errors))
+    print("Settlements: all inside their regions")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, default=7, help="noise seed for borders and paper texture")
@@ -438,6 +455,7 @@ def main():
     labels = label_points(ids, len(regions))
     areas = areas_km2(ids, len(regions))
 
+    check_settlements(ids, regions)
     missing = [r["id"] for i, r in enumerate(regions) if i not in labels]
     if missing:
         sys.exit(f"Regions with no land: {missing}")
@@ -449,6 +467,7 @@ def main():
         out_regions.append({
             "id": r["id"], "name": r["name"], "terrain": r["terrain"], "water": r["water"],
             "fertility": r["fertility"], "moisture": r["moisture"], "moistureVariance": r["moistureVariance"],
+            "farmCapacity": r.get("farmCapacity", 0), "herdCapacity": r.get("herdCapacity", 0),
             "pos": [x, y],
             "lonLat": [round(LON0 + (x + 0.5) / (KX * PPD), 2), round(LAT1 - (y + 0.5) / PPD, 2)],
             "areaKm2": areas[i],

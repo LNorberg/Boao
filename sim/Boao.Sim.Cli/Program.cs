@@ -5,7 +5,7 @@ using Boao.Sim.Core;
 
 // Headless runner: simulate a history without the game, for tuning and regression checks.
 //
-//   boao-sim [--seed N] [--years N | --full] [--ledger PATH] [--weather REGION:rain|dry:SEASONS@YEAR]...
+//   boao-sim [--seed N] [--years N | --full] [--ledger PATH] [--report-every YEARS] [--weather REGION:rain|dry:SEASONS@YEAR]...
 //
 // Prints a summary: elapsed time, simulated years per second, event counts by kind and the
 // Ledger hash (identical for identical seed + inputs).
@@ -22,6 +22,16 @@ long endTick = opts.Full ? SimDate.EndTick : SimDate.TicksForYears(opts.Years);
 Console.WriteLine($"Boao sim: seed {opts.Seed}, {sim.World.Map.Regions.Count} regions, {endTick / SimDate.TicksPerYear} years");
 
 var sw = Stopwatch.StartNew();
+if (opts.ReportEvery > 0)
+{
+    Console.WriteLine($"  {"date",-14} {"sett.",5} {"pop",10} {"named",6} {"houses",6} {"famine",6}");
+    long step = SimDate.TicksForYears(opts.ReportEvery);
+    for (long t = 0; t < endTick; t = Math.Min(endTick, t + step))
+    {
+        sim.StepUntil(Math.Min(endTick, t + step));
+        Report(sim);
+    }
+}
 sim.StepUntil(endTick);
 sw.Stop();
 
@@ -39,11 +49,20 @@ if (opts.LedgerPath != null)
 }
 return 0;
 
+static void Report(Simulation sim)
+{
+    var w = sim.World;
+    var active = w.ActiveSettlements.ToList();
+    Console.WriteLine($"  {sim.Date.ToString(),-14} {active.Count,5} {active.Sum(s => s.Population),10:N0} {w.Active.Count,6} " +
+                      $"{w.Houses.Count(h => !h.Extinct),6} {active.Count(s => s.InFamine),6}");
+}
+
 sealed class Options
 {
     public ulong Seed { get; private set; } = 1;
     public int Years { get; private set; } = 300;
     public bool Full { get; private set; }
+    public int ReportEvery { get; private set; }
     public string? LedgerPath { get; private set; }
     public List<(long Tick, PlayerCommand Command)> Weather { get; } = new();
 
@@ -60,6 +79,7 @@ sealed class Options
                     case "--seed": o.Seed = ulong.Parse(Next()); break;
                     case "--years": o.Years = int.Parse(Next()); break;
                     case "--full": o.Full = true; break;
+                    case "--report-every": o.ReportEvery = int.Parse(Next()); break;
                     case "--ledger": o.LedgerPath = Next(); break;
                     case "--weather": o.Weather.Add(ParseWeather(Next())); break;
                     case "-h":
@@ -97,5 +117,5 @@ sealed class Options
     }
 
     private static void PrintUsage() => Console.Error.WriteLine(
-        "usage: boao-sim [--seed N] [--years N | --full] [--ledger PATH] [--weather REGION:rain|dry:SEASONS@YEAR]...");
+        "usage: boao-sim [--seed N] [--years N | --full] [--ledger PATH] [--report-every YEARS] [--weather REGION:rain|dry:SEASONS@YEAR]...");
 }

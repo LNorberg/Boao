@@ -21,13 +21,15 @@ public sealed class Simulation
     private readonly Rng _commandRng;
     private readonly ConcurrentQueue<PlayerCommand> _submitted = new();
     private readonly SortedDictionary<long, List<PlayerCommand>> _scheduled = new();
+    private readonly bool _populate;
 
-    public Simulation(ulong seed, WorldMap? map = null, IEnumerable<ISimSystem>? systems = null)
+    public Simulation(ulong seed, WorldData? data = null, IEnumerable<ISimSystem>? systems = null, bool populate = true)
     {
         Seed = seed;
-        World = new WorldState(map ?? WorldMap.LoadDefault());
+        World = new WorldState(data ?? WorldData.LoadDefault());
         Ledger = new Ledger();
         Events = new EventBus(Ledger);
+        _populate = populate;
         _commandRng = Rng.ForStream(seed, "commands");
 
         var list = (systems ?? DefaultSystems()).ToList();
@@ -44,6 +46,8 @@ public sealed class Simulation
     public static IEnumerable<ISimSystem> DefaultSystems() => new ISimSystem[]
     {
         new ClimateSystem(),
+        new EconomySystem(),
+        new PeopleSystem(),
     };
 
     public ulong Seed { get; }
@@ -83,7 +87,10 @@ public sealed class Simulation
         Events.BeginTick(tick);
 
         if (tick == 0)
+        {
             Events.Publish(new WorldCreated(Seed, World.Map.Regions.Count));
+            if (_populate) WorldSetup.Populate(World, Events, Rng.ForStream(Seed, "worldgen"));
+        }
 
         // 1. Divine actions: replayed first, then newly submitted, in a fixed order.
         var cmdCtx = new TickContext(World, Events, _commandRng);
@@ -110,7 +117,13 @@ public sealed class Simulation
         Tick: World.Tick,
         Moisture: (double[])World.Climate.Moisture.Clone(),
         InDrought: (bool[])World.Climate.InDrought.Clone(),
-        LedgerCount: Ledger.Count);
+        LedgerCount: Ledger.Count,
+        Settlements: World.Settlements.Select(s => new SettlementView(
+            s.Id, s.Name, s.Region, s.X, s.Y, s.Type, s.Livelihood, (int)s.Population,
+            s.Food, s.Hunger, !s.IsActive, s.InFamine, s.Ruler,
+            World.PersonOrNull(s.Ruler) is { } r && s.IsActive ? $"{World.RulerTitle(s, r)} {r.Name}" : "")).ToArray(),
+        LivingNamed: World.Active.Count,
+        TotalPopulation: World.ActiveSettlements.Sum(s => (long)s.Population));
 
     private void ApplyCommand(TickContext ctx, long tick, PlayerCommand cmd)
     {
@@ -119,7 +132,8 @@ public sealed class Simulation
 }
 
 /// <summary>A read-only view of the world at the end of a tick, safe to hand to another thread.</summary>
-public sealed record WorldSnapshot(long Tick, double[] Moisture, bool[] InDrought, int LedgerCount)
+public sealed record WorldSnapshot(long Tick, double[] Moisture, bool[] InDrought, int LedgerCount,
+                                   SettlementView[] Settlements, int LivingNamed, long TotalPopulation)
 {
     public SimDate Date => new(Tick);
 }
@@ -130,3 +144,7 @@ public sealed record WorldCreated(ulong Seed, int RegionCount) : SimEvent
     public override string Kind => "world.created";
     public override string Describe() => $"The world begins (seed {Seed}, {RegionCount} regions).";
 }
+
+public sealed record SettlementView(int Id, string Name, int Region, double X, double Y, SettlementType Type,
+                                    Livelihood Livelihood, int Population, double Food, double Hunger,
+                                    bool Abandoned, bool InFamine, int Ruler, string RulerName);

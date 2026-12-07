@@ -1,0 +1,981 @@
+{
+  "notes": [
+    "Hand-authored starting settlements (c. 2000 BCE). Positions are real sites; names are invented.",
+    "region must contain lonLat: tools/mapgen/build_map.py checks this.",
+    "Starting populations are derived from region capacity in the sim."
+  ],
+  "settlements": [
+    {
+      "id": "hetmeru",
+      "name": "Hetmeru",
+      "region": "delta",
+      "lonLat": [
+        31.25,
+        29.85
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "sau_net",
+      "name": "Sau-net",
+      "region": "delta",
+      "lonLat": [
+        30.78,
+        30.96
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "djebet",
+      "name": "Djebet",
+      "region": "delta",
+      "lonLat": [
+        31.82,
+        30.79
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "perwen",
+      "name": "Perwen",
+      "region": "delta",
+      "lonLat": [
+        30.73,
+        31.2
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "uaret",
+      "name": "Uaret",
+      "region": "upper_river",
+      "lonLat": [
+        32.65,
+        25.7
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "abenu",
+      "name": "Abenu",
+      "region": "upper_river",
+      "lonLat": [
+        31.92,
+        26.18
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "khemen",
+      "name": "Khemen",
+      "region": "upper_river",
+      "lonLat": [
+        30.8,
+        27.78
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "seneb",
+      "name": "Seneb",
+      "region": "upper_river",
+      "lonLat": [
+        32.9,
+        24.09
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "amesh",
+      "name": "Amesh",
+      "region": "western_sands",
+      "lonLat": [
+        25.52,
+        29.2
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "uhat",
+      "name": "Uhat",
+      "region": "western_sands",
+      "lonLat": [
+        30.55,
+        25.45
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "river"
+    },
+    {
+      "id": "iteru",
+      "name": "Iteru",
+      "region": "red_hills",
+      "lonLat": [
+        33.5,
+        26.5
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "river"
+    },
+    {
+      "id": "kerema",
+      "name": "Kerema",
+      "region": "cataracts",
+      "lonLat": [
+        30.4,
+        19.6
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "nubian"
+    },
+    {
+      "id": "buhet",
+      "name": "Buhet",
+      "region": "cataracts",
+      "lonLat": [
+        31.33,
+        21.9
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "nubian"
+    },
+    {
+      "id": "wawat",
+      "name": "Wawat",
+      "region": "cataracts",
+      "lonLat": [
+        32.5,
+        22.6
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "nubian"
+    },
+    {
+      "id": "gazit",
+      "name": "Gazit",
+      "region": "coastal_plain",
+      "lonLat": [
+        34.45,
+        31.5
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "halun",
+      "name": "Halun",
+      "region": "coastal_plain",
+      "lonLat": [
+        34.75,
+        32.05
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "kesalon",
+      "name": "Kesalon",
+      "region": "hill_country",
+      "lonLat": [
+        35.23,
+        31.78
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "talmah",
+      "name": "Talmah",
+      "region": "hill_country",
+      "lonLat": [
+        35.28,
+        32.21
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "hamrun",
+      "name": "Hamrun",
+      "region": "hill_country",
+      "lonLat": [
+        35.1,
+        31.53
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "tamra",
+      "name": "Tamra",
+      "region": "rift",
+      "lonLat": [
+        35.44,
+        31.87
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "kinnar",
+      "name": "Kinnar",
+      "region": "northern_hills",
+      "lonLat": [
+        35.55,
+        32.8
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "megad",
+      "name": "Megad",
+      "region": "coastal_plain",
+      "lonLat": [
+        35.18,
+        32.58
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "hasar",
+      "name": "Hasar",
+      "region": "northern_hills",
+      "lonLat": [
+        35.57,
+        33.02
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "kubla",
+      "name": "Kubla",
+      "region": "cedar_coast",
+      "lonLat": [
+        35.65,
+        34.12
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "halsa",
+      "name": "Halsa",
+      "region": "cedar_coast",
+      "lonLat": [
+        35.37,
+        33.56
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "marat",
+      "name": "Marat",
+      "region": "cedar_coast",
+      "lonLat": [
+        35.9,
+        34.86
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "darmesh",
+      "name": "Darmesh",
+      "region": "garden_oasis",
+      "lonLat": [
+        36.3,
+        33.51
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "labwa",
+      "name": "Labwa",
+      "region": "garden_oasis",
+      "lonLat": [
+        36.35,
+        34.2
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "ibal",
+      "name": "Ibal",
+      "region": "northern_plain",
+      "lonLat": [
+        36.8,
+        35.8
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "alakh",
+      "name": "Alakh",
+      "region": "northern_plain",
+      "lonLat": [
+        36.38,
+        36.24
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "matiru",
+      "name": "Matiru",
+      "region": "northern_plain",
+      "lonLat": [
+        35.78,
+        35.6
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "erima",
+      "name": "Erima",
+      "region": "copper_isle",
+      "lonLat": [
+        33.9,
+        35.17
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "pafa",
+      "name": "Pafa",
+      "region": "copper_isle",
+      "lonLat": [
+        32.4,
+        34.75
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "coast"
+    },
+    {
+      "id": "dibal",
+      "name": "Dibal",
+      "region": "eastern_plateau",
+      "lonLat": [
+        35.8,
+        31.5
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "tent"
+    },
+    {
+      "id": "hesbar",
+      "name": "Hesbar",
+      "region": "eastern_plateau",
+      "lonLat": [
+        35.8,
+        31.8
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "tent"
+    },
+    {
+      "id": "ziklam",
+      "name": "Ziklam",
+      "region": "southern_steppe",
+      "lonLat": [
+        34.9,
+        31.1
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "tent"
+    },
+    {
+      "id": "serab",
+      "name": "Serab",
+      "region": "wilderness",
+      "lonLat": [
+        33.6,
+        29.0
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "tent"
+    },
+    {
+      "id": "tamdar",
+      "name": "Tamdar",
+      "region": "inner_steppe",
+      "lonLat": [
+        38.27,
+        34.55
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "tent"
+    },
+    {
+      "id": "suteh",
+      "name": "Suteh",
+      "region": "inner_steppe",
+      "lonLat": [
+        39.0,
+        33.5
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "tent"
+    },
+    {
+      "id": "mareh",
+      "name": "Mareh",
+      "region": "inner_steppe",
+      "lonLat": [
+        40.89,
+        34.55
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "tent"
+    },
+    {
+      "id": "emet",
+      "name": "Emet",
+      "region": "great_bend",
+      "lonLat": [
+        38.05,
+        36.0
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "tent"
+    },
+    {
+      "id": "kiradh",
+      "name": "Kiradh",
+      "region": "eastern_plateau",
+      "lonLat": [
+        36.4,
+        32.6
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "tent"
+    },
+    {
+      "id": "tarsa",
+      "name": "Tarsa",
+      "region": "cilician_plain",
+      "lonLat": [
+        34.9,
+        36.92
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "adan",
+      "name": "Adan",
+      "region": "cilician_plain",
+      "lonLat": [
+        35.32,
+        37.0
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "karkem",
+      "name": "Karkem",
+      "region": "great_bend",
+      "lonLat": [
+        38.0,
+        36.83
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "haurun",
+      "name": "Haurun",
+      "region": "great_bend",
+      "lonLat": [
+        39.03,
+        36.86
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "telmer",
+      "name": "Telmer",
+      "region": "great_bend",
+      "lonLat": [
+        40.9,
+        36.5
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "vanu",
+      "name": "Vanu",
+      "region": "lake_highlands",
+      "lonLat": [
+        43.4,
+        38.5
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "aruni",
+      "name": "Aruni",
+      "region": "lake_highlands",
+      "lonLat": [
+        42.0,
+        38.4
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "arpa",
+      "name": "Arpa",
+      "region": "northern_heights",
+      "lonLat": [
+        44.0,
+        36.19
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "mountain"
+    },
+    {
+      "id": "tirsu",
+      "name": "Tirsu",
+      "region": "northern_heights",
+      "lonLat": [
+        43.26,
+        35.46
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "nebu",
+      "name": "Nebu",
+      "region": "northern_heights",
+      "lonLat": [
+        43.15,
+        36.36
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "kishar",
+      "name": "Kishar",
+      "region": "middle_rivers",
+      "lonLat": [
+        44.6,
+        32.55
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "ilaba",
+      "name": "Ilaba",
+      "region": "middle_rivers",
+      "lonLat": [
+        44.42,
+        32.54
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "nuppur",
+      "name": "Nuppur",
+      "region": "middle_rivers",
+      "lonLat": [
+        45.23,
+        32.13
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "eshnu",
+      "name": "Eshnu",
+      "region": "middle_rivers",
+      "lonLat": [
+        44.73,
+        33.48
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "uruma",
+      "name": "Uruma",
+      "region": "southern_marshes",
+      "lonLat": [
+        46.1,
+        30.96
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "kulana",
+      "name": "Kulana",
+      "region": "southern_marshes",
+      "lonLat": [
+        45.64,
+        31.32
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "sirara",
+      "name": "Sirara",
+      "region": "southern_marshes",
+      "lonLat": [
+        46.4,
+        31.5
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "eresh",
+      "name": "Eresh",
+      "region": "southern_marshes",
+      "lonLat": [
+        46.03,
+        30.82
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "rivers"
+    },
+    {
+      "id": "hulwan",
+      "name": "Hulwan",
+      "region": "eastern_mountains",
+      "lonLat": [
+        45.9,
+        34.5
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "kimash",
+      "name": "Kimash",
+      "region": "eastern_mountains",
+      "lonLat": [
+        47.0,
+        34.3
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "zagra",
+      "name": "Zagra",
+      "region": "eastern_mountains",
+      "lonLat": [
+        46.5,
+        35.2
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "highland"
+    },
+    {
+      "id": "susun",
+      "name": "Susun",
+      "region": "reed_plain",
+      "lonLat": [
+        48.26,
+        32.19
+      ],
+      "type": "city",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "madak",
+      "name": "Madak",
+      "region": "reed_plain",
+      "lonLat": [
+        48.6,
+        31.6
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "anzan",
+      "name": "Anzan",
+      "region": "far_highlands",
+      "lonLat": [
+        52.45,
+        30.0
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "tepeh",
+      "name": "Tepeh",
+      "region": "far_highlands",
+      "lonLat": [
+        51.6,
+        30.6
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "highland"
+    },
+    {
+      "id": "kuhrud",
+      "name": "Kuhrud",
+      "region": "far_highlands",
+      "lonLat": [
+        51.0,
+        31.2
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "highland"
+    },
+    {
+      "id": "kaneru",
+      "name": "Kaneru",
+      "region": "pearl_coast",
+      "lonLat": [
+        50.55,
+        26.2
+      ],
+      "type": "town",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "tarra",
+      "name": "Tarra",
+      "region": "pearl_coast",
+      "lonLat": [
+        50.05,
+        26.57
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "hafir",
+      "name": "Hafir",
+      "region": "empty_interior",
+      "lonLat": [
+        46.0,
+        28.4
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    },
+    {
+      "id": "najwa",
+      "name": "Najwa",
+      "region": "empty_interior",
+      "lonLat": [
+        44.0,
+        25.5
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    },
+    {
+      "id": "yabrin",
+      "name": "Yabrin",
+      "region": "empty_interior",
+      "lonLat": [
+        47.5,
+        23.0
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    },
+    {
+      "id": "qurah",
+      "name": "Qurah",
+      "region": "spice_road",
+      "lonLat": [
+        36.5,
+        28.4
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "madyar",
+      "name": "Madyar",
+      "region": "spice_road",
+      "lonLat": [
+        35.5,
+        28.1
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    },
+    {
+      "id": "tadmun",
+      "name": "Tadmun",
+      "region": "palm_oases",
+      "lonLat": [
+        38.48,
+        27.63
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "kheyla",
+      "name": "Kheyla",
+      "region": "palm_oases",
+      "lonLat": [
+        39.3,
+        25.7
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "nakhla",
+      "name": "Nakhla",
+      "region": "palm_oases",
+      "lonLat": [
+        39.6,
+        24.47
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "kurabah",
+      "name": "Kurabah",
+      "region": "southern_highlands",
+      "lonLat": [
+        39.83,
+        21.42
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    },
+    {
+      "id": "hawra",
+      "name": "Hawra",
+      "region": "southern_highlands",
+      "lonLat": [
+        40.41,
+        21.27
+      ],
+      "type": "village",
+      "livelihood": "farming",
+      "culture": "sand"
+    },
+    {
+      "id": "bishal",
+      "name": "Bishal",
+      "region": "empty_interior",
+      "lonLat": [
+        42.6,
+        20.0
+      ],
+      "type": "camp",
+      "livelihood": "herding",
+      "culture": "sand"
+    }
+  ]
+}

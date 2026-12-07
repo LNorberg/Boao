@@ -37,6 +37,12 @@ public sealed class Region
     /// <summary>Land area in square kilometres (0 if the map data does not say).</summary>
     public double AreaKm2 { get; init; }
 
+    /// <summary>People the region can feed by farming in a normal year.</summary>
+    public double FarmCapacity { get; init; }
+
+    /// <summary>People the region can feed by herding in a normal year.</summary>
+    public double HerdCapacity { get; init; }
+
     public int[] Neighbours { get; internal set; } = Array.Empty<int>();
 
     public override string ToString() => Name;

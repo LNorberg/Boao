@@ -18,6 +18,17 @@ public enum Cause
     System,
 }
 
+/// <summary>How much an event matters to the story. The UI hides Minor events by default.</summary>
+public enum Significance
+{
+    /// <summary>Routine family life of minor persons: births, marriages, deaths.</summary>
+    Minor,
+    /// <summary>Normal history: weather, famines, migrations, notable marriages.</summary>
+    Normal,
+    /// <summary>Turning points: successions, foundings, abandonments, households leaving.</summary>
+    Major,
+}
+
 /// <summary>
 /// Base for everything that happens in the world. Events are immutable facts.
 /// The event bus stamps <see cref="Tick"/> when the event is published; publish each instance once.
@@ -33,6 +44,8 @@ public abstract record SimEvent
 
     /// <summary>Plain factual description for the Ledger (not the in-world Chronicle voice).</summary>
     public abstract string Describe();
+
+    public virtual Significance Significance => Significance.Normal;
 
     public SimDate Date => new(Tick);
 }
