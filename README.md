@@ -5,7 +5,13 @@ A desktop god-game / social simulation set in the ancient Near East, from the Br
 You are a hidden god. People can't see you, only what you do, and they interpret it. From those interpretations come prophets, covenants, scriptures and schisms. Familiar stories echo through the simulation. They are never scripted.
 
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
-- Status: **M1 (living world)**: a real-geography map of 31 regions with about 80 starting settlements in 8 cultures; an abstract farming and herding economy with famine, migration, new foundings and abandonment; named people who marry, have children, die and succeed to rule by their culture's customs; houses that rise and die out. No religion yet: that is M2.
+- Status: **M2 (gods and belief)**. On top of M1's living world (31 real-geography regions, about 80 starting settlements in 8 cultures, an economy with famine and migration, named people and houses), there are now 19 invented gods, a belief profile in every settlement that spreads, drifts and blends into named faiths, and your Presence, which you spend on Dream, Voice, Sign and Weather. People interpret what happens and credit their gods. Prophets arise, are opposed, executed or vindicated, and found movements that split. Each place keeps a Chronicle in its own words, and four detectors notice when history echoes a familiar story.
+
+![A prophet you called, with the powers panel and the Presence lens](docs/img/prophet.png)
+
+![The Faith lens and the world's faiths after 500 years](docs/img/faiths.png)
+
+![Echoes after 900 years](docs/img/echoes.png)
 
 ![The world map](docs/img/map.png)
 
@@ -17,10 +23,10 @@ You are a hidden god. People can't see you, only what you do, and they interpret
 
 ```
 sim/Boao.Sim         simulation core: pure C#, no Godot dependency
-sim/Boao.Sim.Tests   xUnit tests (determinism, replay, map, climate, population, families)
+sim/Boao.Sim.Tests   xUnit tests (determinism, replay, map, climate, population, families, religion)
 sim/Boao.Sim.Cli     headless runner: simulate centuries in milliseconds
 game/                Godot 4.7 (.NET) project: rendering, UI, input
-data/                game data (map, settlements, cultures and name banks), embedded into Boao.Sim
+data/                game data (map, settlements, cultures, name banks, gods), embedded into Boao.Sim
 tools/mapgen/        map generator: real geography in, map assets out
 docs/                design documents
 ```
@@ -44,7 +50,13 @@ Run a full history (2000 BCE to 700 CE) headless, withholding rain from the Hill
 dotnet run --project sim/Boao.Sim.Cli -c Release -- --seed 7 --full --weather hill_country:dry:8@10 --ledger ledger.txt
 ```
 
-The runner prints speed, event counts by kind and true cause, events per year by significance, and a Ledger hash. The same seed and inputs always give the same hash. Add `--report-every 100` to print settlements, population, named people, houses and famines every 100 years. A full run takes about 12 seconds.
+The runner prints speed, event counts by kind and true cause, events per year by significance, and a Ledger hash. The same seed and inputs always give the same hash. Add `--report-every 100` to print settlements, population, named people, houses and famines every 100 years. A full run takes about 16 seconds.
+
+Religion options: `--faiths` lists the living faiths and the gods most credited with your acts; `--chronicle FILE` writes every settlement's Chronicle; `--free` makes powers cost no Presence. Script powers with `--voice SETTLEMENT:THEME[,THEME]@YEAR` (speaks to the likeliest listener there) and `--sign SETTLEMENT@YEAR[xCOUNT]`. For example, call a prophet of one god and one law in Kesalon and confirm them with signs:
+
+```bash
+dotnet run --project sim/Boao.Sim.Cli -c Release -- --seed 7 --years 400 --free --voice kesalon:exclusivity,law@5 --voice kesalon:exclusivity,law@6 --sign kesalon@8x6 --faiths --chronicle chronicle.txt
+```
 
 ## Game
 
@@ -56,9 +68,11 @@ godot --path game
 
 Scroll to zoom, drag to pan. Circles are farming settlements (a dot inside marks a city); tents are herders' camps. Smaller places and names appear as you zoom in, and a pulsing red ring marks famine. Click a settlement or a region to open it in the inspector. Every name there is a link: follow a town to its ruler, the ruler to their parents, children and house, and the house to its family tree. **Back** retraces your steps.
 
-**Send rain** and **Withhold rain** act on the region of whatever you are inspecting. **Terrain** and **Moisture** switch the map lens, and red hatching marks a drought.
+Powers act on whatever you are inspecting and are paid from your **Presence** in its region (shown above the buttons, and on region pages). **Send rain** and **Withhold rain** act on the region, **Sign** on a settlement, and **Dream** and **Voice** on a living person: pick one theme (and, for Voice, optionally a second) from the lists. A Voice may be refused; if it is accepted, a prophet rises and proclaims your words as they understand them. Buttons are disabled when the region cannot pay.
 
-The Ledger below the inspector shows what truly happened, and each line links to its subject. Divine acts are marked with ✦ and in gold, turning points (successions in towns and cities) are bold, and routine family life is hidden unless you switch on **Family life**.
+**Terrain**, **Moisture**, **Presence** and **Faith** switch the map lens. Red hatching marks a drought and a gold star marks a place with an active prophet. **Faiths**, **Prophets** and **Echoes** in the top bar open the world's lists. Settlement pages show the place's faith, gods, teaching, movements and latest Chronicle entries, and gods, faiths and movements have pages of their own.
+
+The Ledger below the inspector shows what truly happened, and each line links to its subject. Divine acts are marked with ✦ and in gold, echoes are in violet, turning points are bold, and routine family life is hidden unless you switch on **Family life**. The Chronicle, by contrast, is what the people wrote: it never knows the true causes.
 
 Smoke test: run for a few seconds, cast one drought, save a screenshot and quit:
 
@@ -66,7 +80,7 @@ Smoke test: run for a few seconds, cast one drought, save a screenshot and quit:
 godot --path game -- --screenshot=out.png --focus=hill_country:3
 ```
 
-`--focus` also opens the region's largest settlement in the inspector; add `--inspect=ruler` or `--inspect=house` to open its ruler or the ruler's house instead.
+`--focus` also opens the region's largest settlement in the inspector; add `--inspect=ruler` or `--inspect=house` to open its ruler or the ruler's house instead, or `--inspect=prophet` to call a prophet there and open their page. `--years=N` runs N years first, `--lens=faith` (or `presence`, `moisture`) sets the lens, `--page=w:echoes` opens a page, and `--free` makes powers free.
 
 ## Map
 

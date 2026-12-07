@@ -579,7 +579,7 @@ carnelian and malachite. Minimal animation, with emphasis on legibility at many 
     M4's deep time needs a profiling pass: marriage matching and resident lookups are the
     likely costs.
 
-### M2 — Gods and belief (the MVP)
+### M2 — Gods and belief (the MVP) ✅
 
 - BeliefProfile and DeityConcept, 3–5 starting local cults.
 - Belief transmission, drift and syncretism. Faith clustering.
@@ -593,6 +593,50 @@ carnelian and malachite. Minimal animation, with emphasis on legibility at many 
 **MVP success test:** a tester with no instructions watches a 300-year run, uses a handful of
 powers, and can retell an interesting story of a faith's founding that they recognise as echoing
 something.
+
+- Delivered:
+  - **Gods:** 19 invented gods (`data/world/deities.json`) with domains, transcendence,
+    personal and moral character, and each culture's share of worship. Each culture also lists
+    the concrete forms a revealed law takes there. Prophets of a radical message may proclaim a
+    new god ("the God of" their father).
+  - **Belief:** every settlement has a profile: devotion spread over gods, and how strongly it
+    holds each of the 12 themes as doctrine. Belief spreads each year between settlements of the
+    same region and, more weakly, neighbouring ones (damped across cultures, weighted by size),
+    drifts, travels with migrants, and blends gods whose domains overlap (syncretism) where
+    exclusivity is weak.
+  - **Faiths** are clusters of similar profiles, recomputed every 10 years with hysteresis and
+    merging so they persist: typically 9 to 17 living faiths. A faith takes its name from its
+    chief god, or from a movement while the movement's god still leads; it lapses back to the
+    old gods otherwise.
+  - **Presence:** a pool per region (floor 30, cap 400). It grows with population, fervour and
+    devotion to gods whose reputation rests on your acts (a god's *divine share*: credit for
+    events that truly were yours, over all credit). Powers cost Dream 4, Sign 12, Weather 20 per
+    8 seasons and Voice 30. Without your acts Presence stays at the floor, so a god who does
+    nothing has little to spend.
+  - **Interpretation v1:** droughts, floods, famines, signs and abandonment are read by folk,
+    priests, rulers and prophets. Readings depend on strangeness, scepticism, mysticism and
+    fervour; the winning reading credits a god by domain, and priests who promised relief are
+    discredited when famine follows.
+  - **Prophets v1:** a calling comes from your Voice or repeated Dreams (true), from a natural
+    event read as revelation (sincere), or from a new dynasty's need for legitimacy (political).
+    The called may refuse. Messages are distorted by the prophet's traits and culture. A prophet
+    proclaims, gathers a movement and disciples, journeys to a seat of power, and is opposed:
+    the ruler repents or arrests them, then executes, exiles or releases them. Exodus moves
+    followers. Movements spread with momentum, are adopted as a place's belief at 60%, can
+    overthrow a persecuting ruler, and on the founder's death may split between family and
+    companions. About one prophet a decade arises without you.
+  - **Chronicle:** each settlement keeps annals written by a small Tracery-style grammar
+    ("In the ninth year of X, king of Y..."), recording interpretations, never true causes.
+  - **Echoes:** four detectors (Prophet vs. King, Covenant at the Mountain, Succession Schism,
+    Destroyed City) recognise shapes in the event stream, score them 0..1 and add a
+    scripture-style passage to the Chronicle. They are code for now; making them declarative
+    data (§6) is later work. A 900-year run yields about 30.
+  - **UI:** Presence and Faith lenses; a star over places with an active prophet; belief,
+    movements and chronicle on settlement pages; prophet and dream history on person pages;
+    pages for faiths, gods, movements, a settlement's full chronicle, and the world's faiths,
+    prophets and echoes; Sign, Dream and Voice with a theme picker, disabled when the region
+    cannot pay.
+  - **Performance:** a full run takes about 16 s headless (about 170 years a second).
 
 ### M3 — Polities and history
 

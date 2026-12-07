@@ -9,6 +9,10 @@ public sealed record ChronicleEntry(long Tick, int Settlement, string Text, bool
     public SimDate Date => new(Tick);
 }
 
+/// <summary>An echo as kept for reading: which story, how strongly, where, and the passage.</summary>
+public sealed record EchoRecord(long Tick, string Archetype, string Title, double Strength, string Summary, string Passage,
+                                int Settlement, int Person, int Prophet);
+
 /// <summary>
 /// The Chronicle (DESIGN.md §7): what people record, with their interpretations and none of
 /// the true causes. Each settlement keeps its own annals; echoes are also listed apart.
@@ -18,6 +22,9 @@ public sealed class Chronicle
     private readonly Dictionary<int, List<ChronicleEntry>> _bySettlement = new();
 
     public List<ChronicleEntry> All { get; } = new();
+
+    /// <summary>Echoes recognised so far, in order.</summary>
+    public List<EchoRecord> Echoes { get; } = new();
 
     public IReadOnlyList<ChronicleEntry> Of(int settlement) =>
         _bySettlement.TryGetValue(settlement, out var list) ? list : Array.Empty<ChronicleEntry>();

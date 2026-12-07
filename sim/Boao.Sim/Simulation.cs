@@ -126,9 +126,23 @@ public sealed class Simulation
         Settlements: World.Settlements.Select(s => new SettlementView(
             s.Id, s.Name, s.Region, s.X, s.Y, s.Type, s.Livelihood, (int)s.Population,
             s.Food, s.Hunger, !s.IsActive, s.InFamine, s.Ruler,
-            World.PersonOrNull(s.Ruler) is { } r && s.IsActive ? $"{World.RulerTitle(s, r)} {r.Name}" : "")).ToArray(),
+            World.PersonOrNull(s.Ruler) is { } r && s.IsActive ? $"{World.RulerTitle(s, r)} {r.Name}" : "",
+            World.Religion.FaithOf.TryGetValue(s.Id, out int f) ? f : -1,
+            World.Religion.Prophets.Any(p => p.Active && World.Persons[p.Person].Settlement == s.Id))).ToArray(),
+        Presence: (double[])World.Religion.Presence.Clone(),
+        Faiths: World.Religion.Faiths.Select(f => new FaithView(f.Id, f.Name, f.Extinct)).ToArray(),
+        Echoes: CountEchoes(),
         LivingNamed: World.Active.Count,
         TotalPopulation: World.ActiveSettlements.Sum(s => (long)s.Population));
+
+    private int _echoScan, _echoes;
+
+    private int CountEchoes()
+    {
+        for (; _echoScan < Ledger.Count; _echoScan++)
+            if (Ledger.Entries[_echoScan] is EchoDetected) _echoes++;
+        return _echoes;
+    }
 
     private void ApplyCommand(TickContext ctx, long tick, PlayerCommand cmd)
     {
@@ -138,7 +152,8 @@ public sealed class Simulation
 
 /// <summary>A read-only view of the world at the end of a tick, safe to hand to another thread.</summary>
 public sealed record WorldSnapshot(long Tick, double[] Moisture, bool[] InDrought, int LedgerCount,
-                                   SettlementView[] Settlements, int LivingNamed, long TotalPopulation)
+                                   SettlementView[] Settlements, int LivingNamed, long TotalPopulation,
+                                   double[] Presence, FaithView[] Faiths, int Echoes)
 {
     public SimDate Date => new(Tick);
 }
@@ -152,4 +167,7 @@ public sealed record WorldCreated(ulong Seed, int RegionCount) : SimEvent
 
 public sealed record SettlementView(int Id, string Name, int Region, double X, double Y, SettlementType Type,
                                     Livelihood Livelihood, int Population, double Food, double Hunger,
-                                    bool Abandoned, bool InFamine, int Ruler, string RulerName);
+                                    bool Abandoned, bool InFamine, int Ruler, string RulerName,
+                                    int Faith, bool HasProphet);
+
+public sealed record FaithView(int Id, string Name, bool Extinct);

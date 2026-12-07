@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Boao.Sim;
+using Boao.Sim.Systems;
 using Boao.Sim.World;
 using Godot;
 
 namespace Boao.Game;
 
-public enum MapLens { Terrain, Moisture }
+public enum MapLens { Terrain, Moisture, Presence, Faith }
 
 /// <summary>
 /// The world map: painted relief (terrain.jpg) under a shader overlay driven by the region ID
@@ -24,6 +25,11 @@ public partial class MapView : Control
     private static readonly Color Dry = new(0.80f, 0.55f, 0.25f);
     private static readonly Color Usual = new(0.55f, 0.62f, 0.35f);
     private static readonly Color Wet = new(0.20f, 0.45f, 0.70f);
+    private static readonly Color Glory = new(0.95f, 0.72f, 0.12f);
+
+    /// <summary>A stable, distinct colour for a faith.</summary>
+    public static Color FaithColor(int faith) =>
+        faith < 0 ? new Color(0.5f, 0.5f, 0.5f) : Color.FromHsv((faith * 0.618034f) % 1f, 0.55f, 0.85f);
 
     private WorldMap _map = null!;
     private WorldSnapshot? _snapshot;
@@ -277,6 +283,12 @@ public partial class MapView : Control
     {
         if (_map == null) return;
         _data.Fill(new Color(0, 0, 0, 0));
+        // Faith lens: each region takes the faith of most of its people.
+        var faithByRegion = _lens == MapLens.Faith && _snapshot != null
+            ? _snapshot.Settlements.Where(x => !x.Abandoned && x.Faith >= 0)
+                .GroupBy(x => x.Region)
+                .ToDictionary(g => g.Key, g => g.GroupBy(x => x.Faith).OrderByDescending(h => h.Sum(x => x.Population)).ThenBy(h => h.Key).First().Key)
+            : new Dictionary<int, int>();
         for (int i = 0; i < _map.Regions.Count; i++)
         {
             var r = _map.Regions[i];
@@ -288,6 +300,18 @@ public partial class MapView : Control
                 float rel = (float)Math.Clamp((m - r.Moisture) / (3 * r.MoistureVariance + 0.02) * 0.5 + 0.5, 0, 1);
                 var c = rel < 0.5f ? Dry.Lerp(Usual, rel * 2) : Usual.Lerp(Wet, (rel - 0.5f) * 2);
                 fill = c with { A = 0.18f + 0.4f * Math.Abs(rel - 0.5f) };
+            }
+            else if (_lens == MapLens.Presence && _snapshot != null && i < _snapshot.Presence.Length)
+            {
+                // Logarithmic above the floor: the floor is clear, a region full of credited worship glows.
+                double p = _snapshot.Presence[i];
+                float t = (float)Math.Clamp(Math.Log(p / BeliefSystem.PresenceFloor) / Math.Log(BeliefSystem.PresenceCap / BeliefSystem.PresenceFloor), 0, 1);
+                fill = Glory with { A = 0.08f + 0.6f * t };
+                if (t <= 0) fill = Glory with { A = 0.04f };
+            }
+            else if (_lens == MapLens.Faith && _snapshot != null && faithByRegion.TryGetValue(i, out int f))
+            {
+                fill = FaithColor(f) with { A = 0.5f };
             }
             _data.SetPixel(i + 1, 0, fill);
 
@@ -359,6 +383,10 @@ public partial class MapView : Control
                     if (s.Type == SettlementType.City) DrawCircle(p, r * 0.45f, Marker);
                 }
 
+                if (_view.Lens == MapLens.Faith && s.Faith >= 0)
+                    DrawArc(p, r + 1.5f, 0, Mathf.Tau, 20, FaithColor(s.Faith).Darkened(0.2f), 2.5f, true);
+                if (s.HasProphet) DrawStar(p + new Vector2(0, -r - 7), 5f, Gold);
+
                 bool named = s.Id == _view.SelectedSettlement || s.Type switch
                 {
                     SettlementType.City => true,
@@ -375,6 +403,18 @@ public partial class MapView : Control
                 DrawStringOutline(font, pos, s.Name, HorizontalAlignment.Left, -1, size, 4, Halo);
                 DrawString(font, pos, s.Name, HorizontalAlignment.Left, -1, size, s.Id == _view.SelectedSettlement ? Gold : Marker);
             }
+        }
+
+        private void DrawStar(Vector2 c, float r, Color color)
+        {
+            var pts = new Vector2[10];
+            for (int i = 0; i < 10; i++)
+            {
+                float a = -Mathf.Pi / 2 + i * Mathf.Pi / 5;
+                pts[i] = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (i % 2 == 0 ? r : r * 0.45f);
+            }
+            DrawColoredPolygon(pts, color);
+            DrawPolyline(pts.Append(pts[0]).ToArray(), Halo, 1f, true);
         }
 
         private void DrawRegionNames(List<Rect2> placed)

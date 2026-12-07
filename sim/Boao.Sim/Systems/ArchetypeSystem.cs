@@ -81,6 +81,7 @@ public sealed class ArchetypeSystem : ISimSystem
         strength = Math.Clamp(strength, 0, 1);
         ctx.Events.Publish(new EchoDetected(archetype, title, strength, summary, text, s.Id, person, prophet));
         w.Chronicle.Add(new ChronicleEntry(ctx.Tick, s.Id, text, Echo: true));
+        w.Chronicle.Echoes.Add(new EchoRecord(ctx.Tick, archetype, title, strength, summary, text, s.Id, person, prophet));
     }
 
     // ------------------------------------------------------------------ detectors
